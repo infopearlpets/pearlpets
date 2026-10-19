@@ -1,0 +1,13 @@
+{
+  "name": "Pearl Pets & Aquarium",
+  "short_name": "Pearl Pets",
+  "description": "Thoughtful essentials for pets who make a house feel like home.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#effaff",
+  "theme_color": "#effaff",
+  "icons": [
+    { "src": "assets/pearl-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

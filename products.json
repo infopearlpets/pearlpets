@@ -1,0 +1,123 @@
+{
+  "store": "Pearl Pets & Aquarium",
+  "version": 4,
+  "products": [
+    {
+      "id": "oscar-fish",
+      "title": "Oscar",
+      "category": "Fish",
+      "description": "The oscar (Astronotus ocellatus) is a South American cichlid also known as the tiger oscar, velvet cichlid, or marble cichlid. It is a popular aquarium fish.",
+      "sectionId": "oscar",
+      "googleSearchUrl": "https://www.google.com/search?q=Oscar+fish",
+      "images": [
+        {"name":"Oscar", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Astronotus_ocellatus.jpg/960px-Astronotus_ocellatus.jpg"},
+        {"name":"Lemon Oscar", "link":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrZFwStqRgIHAIiqTFomLIzNH0sU1-YL_96q9vHb04CN2iWAY5d3xn4eY&s"}
+      ],
+      "ml": {"title": "ഓസ്കാർ", "category": "മത്സ്യം", "description": "ഓസ്കാർ (Astronotus ocellatus) തെക്കേ അമേരിക്കൻ സിക്ക്ലിഡ് ഇനത്തിലെ ഒരു മത്സ്യമാണ്. ടൈഗർ ഓസ്കാർ, വെൽവെറ്റ് സിക്ക്ലിഡ്, മാർബിൾ സിക്ക്ലിഡ് എന്നീ പേരുകളിലും ഇത് അറിയപ്പെടുന്നു. അക്വേറിയങ്ങളിൽ വളർത്താൻ ജനപ്രിയമായ മത്സ്യമാണിത്."}
+    },
+    {
+      "id": "Goldfish",
+      "title": "Goldfish",
+      "category": "Fish",
+      "description": "The goldfish is a freshwater fish in the family Cyprinidae of the order Cypriniformes. It is commonly kept as a pet in indoor aquariums, and is one of the most popular aquarium fish. Goldfish released into the wild have become an invasive pest in parts of North America and Australia.",
+      "sectionId": "Goldfish",
+      "googleSearchUrl": "https://www.google.com/search?q=Goldfish",
+      "images": [
+        {"name":"Gold Fish", "link":"https://upload.wikimedia.org/wikipedia/commons/6/65/Gold_fish1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"},
+        {"name":"Black moor", "link":"https://upload.wikimedia.org/wikipedia/commons/0/0a/Black_Moor_Goldfish.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"},
+		{"name":"pearl scale", "link":"https://upload.wikimedia.org/wikipedia/commons/d/dd/Goldfish_Pearl_Scale.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"}
+      ],
+      "ml": {"title": "സ്വർണ്ണമത്സ്യം", "category": "മത്സ്യം", "description": "മനുഷ്യൻ വളർത്താൻ തുടങ്ങിയ ഏറ്റവും ആദ്യത്തെ വളർത്തു മത്സ്യം ആണ് സ്വർണ മത്സ്യങ്ങൾ. ശുദ്ധജലമത്സ്യം ആയ ഇവ കാർപ്പ് കുടുംബത്തിൽ പെട്ടവയാണ് . ഏഷ്യൻ വംശജർ ആയ ഇവയെ ഏകദേശം ആയിരം വർഷം മുൻപ് ചൈനയിൽ ആണ് ആദ്യം വളർത്താൻ തുടങ്ങിയത്. അതിൽ പിന്നെ കുറയേ ഏറെ സങ്കര ഇനം സ്വർണമത്സ്യം ഉരുത്തിരിഞ്ഞിടുണ്ട്."}
+    },
+    {
+      "id": "wholesome-cat-food",
+      "title": "Wholesome Cat Food",
+      "category": "cats",
+      "description": "A tasty, nourishing bowl for curious cats, whether they rule the sofa or patrol the windowsill.",
+      "sectionId": "wholesome-cat-food",
+      "googleSearchUrl": "https://www.google.com/search?q=Wholesome+cat+food",
+      "images": [{"name":"Wholesome Cat Food", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/960px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg"}],
+      "ml": {"title": "പോഷകസമൃദ്ധമായ പൂച്ചഭക്ഷണം", "category": "പൂച്ചകൾക്ക്", "description": "സോഫയിൽ ഭരിക്കുകയോ ജനാലക്കരികിൽ കാവൽ നിൽക്കുകയോ ചെയ്യുന്ന കൗതുകമുള്ള പൂച്ചകൾക്കായി രുചികരവും പോഷകപ്രദവുമായ ഭക്ഷണം."}
+    },
+    {
+      "id": "scratch-and-stretch",
+      "title": "Scratch & Stretch Post",
+      "category": "cats",
+      "description": "A sturdy spot for stretching, scratching and surveying the kingdom from a very important vantage point.",
+      "sectionId": "scratch-and-stretch",
+      "googleSearchUrl": "https://www.google.com/search?q=Scratch+and+stretch+cat+post",
+      "images": [{"name":"Scratch & Stretch Post", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Lotus-Espresso-Full-Final-window-a.jpg/960px-Lotus-Espresso-Full-Final-window-a.jpg"}],
+      "ml": {"title": "ചുരണ്ടാനും നീട്ടാനും പോസ്റ്റ്", "category": "പൂച്ചകൾക്ക്", "description": "നീട്ടാനും ചുരണ്ടാനും സ്വന്തം പ്രദേശം നിരീക്ഷിക്കാനും കരുത്തുറ്റ ഇടം. നിങ്ങളുടെ പൂച്ചയ്ക്ക് അനുയോജ്യമായ വലുപ്പം തിരഞ്ഞെടുക്കുക."}
+    },
+    {
+      "id": "feather-chaser",
+      "title": "Feather Chaser Wand",
+      "category": "cats",
+      "description": "A little flutter, a playful pounce, and a whole lot of happy zoomies. Made for interactive play together.",
+      "sectionId": "feather-chaser",
+      "googleSearchUrl": "https://www.google.com/search?q=Feather+chaser+cat+wand",
+      "images": [{"name":"Feather Chaser Wand", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/960px-Siam_lilacpoint.jpg"}],
+      "ml": {"title": "തൂവൽ ചേസർ വാൻഡ്", "category": "പൂച്ചകൾക്ക്", "description": "ചെറിയ ചിറകടിയും കളിയായ ചാട്ടവും ഒരുപാട് സന്തോഷകരമായ ഓട്ടവും. ഒരുമിച്ച് കളിക്കാൻ തയ്യാറാക്കിയത്."}
+    },
+    {
+      "id": "aquarium-fish-food",
+      "title": "Tropical Fish Flakes",
+      "category": "Fish",
+      "description": "A convenient everyday meal for many tropical aquarium fish. Feed small portions your fish can finish.",
+      "sectionId": "aquarium-fish-food",
+      "googleSearchUrl": "https://www.google.com/search?q=Tropical+fish+flakes",
+      "images": [{"name":"Tropical Fish Flakes", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Orange-lined_Triggerfish3.jpg/960px-Orange-lined_Triggerfish3.jpg"}],
+      "ml": {"title": "ട്രോപ്പിക്കൽ മത്സ്യ ഫ്ലേക്സ്", "category": "മത്സ്യങ്ങൾക്ക്", "description": "പല ട്രോപ്പിക്കൽ അക്വേറിയം മത്സ്യങ്ങൾക്കും അനുയോജ്യമായ ദൈനംദിന ഭക്ഷണം. മത്സ്യങ്ങൾക്ക് തീർക്കാൻ കഴിയുന്ന ചെറിയ അളവുകളിൽ നൽകുക."}
+    },
+    {
+      "id": "water-care-kit",
+      "title": "Aquarium Water Care",
+      "category": "Fish",
+      "description": "Simple water care helps make a healthier home for aquarium life. Follow product directions and test regularly.",
+      "sectionId": "water-care-kit",
+      "googleSearchUrl": "https://www.google.com/search?q=Aquarium+water+care+fish",
+      "images": [{"name":"Aquarium Water Care", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Amaterske_akvarium.jpg/960px-Amaterske_akvarium.jpg"}],
+      "ml": {"title": "അക്വേറിയം ജല സംരക്ഷണം", "category": "മത്സ്യങ്ങൾക്ക്", "description": "ലളിതമായ ജലപരിചരണം അക്വേറിയം ജീവികൾക്ക് ആരോഗ്യകരമായ വാസസ്ഥലം സൃഷ്ടിക്കാൻ സഹായിക്കുന്നു. ഉൽപ്പന്ന നിർദേശങ്ങൾ പാലിച്ച് പതിവായി പരിശോധിക്കുക."}
+    },
+    {
+      "id": "aquarium-plants",
+      "title": "Little Green Aquascape",
+      "category": "Fish",
+      "description": "Add a natural-looking touch of greenery and interesting places to explore in your aquarium.",
+      "sectionId": "aquarium-plants",
+      "googleSearchUrl": "https://www.google.com/search?q=Aquarium+plants+aquascape",
+      "images": [{"name":"Little Green Aquascape", "link":"https://upload.wikimedia.org/wikipedia/commons/f/f9/Nymphaea_alba.jpg"}],
+      "ml": {"title": "ചെറിയ പച്ച അക്വാസ്കേപ്പ്", "category": "മത്സ്യങ്ങൾക്ക്", "description": "നിങ്ങളുടെ അക്വേറിയത്തിലേക്ക് സ്വാഭാവിക പച്ചപ്പും മത്സ്യങ്ങൾക്ക് പര്യവേക്ഷണം ചെയ്യാനുള്ള രസകരമായ ഇടങ്ങളും ചേർക്കുക."}
+    },
+    {
+      "id": "bird-seed-mix",
+      "title": "Cheery Bird Seed Mix",
+      "category": "birds",
+      "description": "A thoughtfully chosen seed mix for everyday feeding. Match food to your bird's species and dietary needs.",
+      "sectionId": "bird-seed-mix",
+      "googleSearchUrl": "https://www.google.com/search?q=Bird+seed+mix",
+      "images": [{"name":"Cheery Bird Seed Mix", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Blue_jay_%28Cyanocitta_cristata%29_on_bird_feeder.jpg/960px-Blue_jay_%28Cyanocitta_cristata%29_on_bird_feeder.jpg"}],
+      "ml": {"title": "സന്തോഷമുള്ള പക്ഷിവിത്ത് മിശ്രിതം", "category": "പക്ഷികൾക്ക്", "description": "ദൈനംദിന തീറ്റയ്ക്കായി ശ്രദ്ധാപൂർവം തിരഞ്ഞെടുത്ത വിത്ത് മിശ്രിതം. നിങ്ങളുടെ പക്ഷിയുടെ ഇനത്തിനും ഭക്ഷണാവശ്യങ്ങൾക്കും യോജിച്ച ഭക്ഷണം തിരഞ്ഞെടുക്കുക."}
+    },
+    {
+      "id": "bird-perch",
+      "title": "Natural Bird Perch",
+      "category": "birds",
+      "description": "A comfortable place to perch, rest and keep an eye on everything. Choose a size suited to your bird.",
+      "sectionId": "bird-perch",
+      "googleSearchUrl": "https://www.google.com/search?q=Natural+bird+perch",
+      "images": [{"name":"Natural Bird Perch", "link":"https://upload.wikimedia.org/wikipedia/commons/3/3e/Kleiber_Flug.jpg"}],
+      "ml": {"title": "പ്രകൃതിദത്ത പക്ഷി ഇരിപ്പിടം", "category": "പക്ഷികൾക്ക്", "description": "വിശ്രമിക്കാനും ഇരിക്കാനും ചുറ്റുപാടുകൾ കാണാനും സുഖകരമായ ഇടം. നിങ്ങളുടെ പക്ഷിക്ക് യോജിച്ച വലുപ്പം തിരഞ്ഞെടുക്കുക."}
+    },
+    {
+      "id": "small-pet-hay",
+      "title": "Meadow Fresh Hay",
+      "category": "small pets",
+      "description": "A fresh, fibrous staple for rabbits and many small herbivores. Check your pet's specific dietary needs.",
+      "sectionId": "small-pet-hay",
+      "googleSearchUrl": "https://www.google.com/search?q=Meadow+fresh+hay+rabbit+guinea+pig",
+      "images": [{"name":"Meadow Fresh Hay", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Roundbale1.jpg/960px-Roundbale1.jpg"}],
+      "ml": {"title": "പുൽമേടിലെ പുതിയ വൈക്കോൽ", "category": "ചെറിയ വളർത്തുമൃഗങ്ങൾക്ക്", "description": "മുയലുകൾക്കും മറ്റ് ചെറിയ സസ്യഭുക്കുകൾക്കും പുതിയ നാരുകളുള്ള പ്രധാന ഭക്ഷണം. നിങ്ങളുടെ വളർത്തുമൃഗത്തിന്റെ പ്രത്യേക ഭക്ഷണാവശ്യങ്ങൾ പരിശോധിക്കുക."}
+    }
+  ]
+}
