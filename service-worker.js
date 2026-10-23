@@ -1,5 +1,5 @@
-const CACHE_NAME = 'pearl-pets-v26';
-const APP_FILES = ['./', './index.html', './styles.css', './ocean-theme.css?v=11', './app.js?v=4', './products.json?v=6', './manifest.webmanifest', './assets/pearl-icon.svg', './assets/pearl-logo.png'];
+const CACHE_NAME = 'pearl-pets-v27';
+const APP_FILES = ['./', './index.html', './styles.css', './ocean-theme.css?v=11', './app.js?v=4', './products.json?v=6', './manifest.webmanifest', './assets/pearl-logo.png', './assets/pearl-logo.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
