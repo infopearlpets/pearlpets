@@ -471,14 +471,24 @@ function makeProductCard(product) {
   arrow.textContent = '↗';
   link.append(arrow);
 
+  const contactGroup = document.createElement('div');
+  contactGroup.className = 'product-contact-group';
+
+  const callBtn = document.createElement('a');
+  callBtn.className = 'product-call-link';
+  callBtn.href = `tel:+${WHATSAPP_NUMBER}`;
+  callBtn.setAttribute('aria-label', `Call shop about ${product.title}`);
+  callBtn.textContent = '📞 Call';
+
   const askBtn = document.createElement('a');
   askBtn.className = 'product-whatsapp-link';
   askBtn.href = whatsappHref(product.title);
   askBtn.target = '_blank';
   askBtn.rel = 'noopener noreferrer';
-  askBtn.textContent = 'Ask Shop ↗';
+  askBtn.textContent = 'WhatsApp ↗';
 
-  actions.append(link, askBtn);
+  contactGroup.append(callBtn, askBtn);
+  actions.append(link, contactGroup);
   details.append(category, titleRow, description, descriptionToggle, actions);
   article.append(visual, details);
   return article;

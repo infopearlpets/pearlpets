@@ -70,6 +70,20 @@
   box-shadow: 0 0 0 4px rgba(246, 203, 36, 0.22);
 }
 
+.header-call {
+  border: 1px solid rgba(255, 224, 106, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffe787;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.header-call:hover {
+  transform: translateY(-2px);
+  background: rgba(246, 203, 36, 0.16);
+  border-color: #ffe06a;
+  color: #fff6cc;
+}
+
 .header-cta {
   background: linear-gradient(135deg, #f7d038, #e6b712);
   color: #0e222c;
@@ -402,16 +416,29 @@
   color: #06536e;
 }
 
-.product-whatsapp-link {
+.product-whatsapp-link,
+.product-call-link {
   background: #eaf8fb;
   color: #075d7c;
   border: 1px solid #c3e4ed;
+}
+
+.product-call-link {
+  background: #fff8dc;
+  color: #6a4d00;
+  border-color: #ebd070;
 }
 
 .product-whatsapp-link:hover {
   background: #087da3;
   border-color: #087da3;
   color: #fff;
+}
+
+.product-call-link:hover {
+  background: #f6cb24;
+  border-color: #e6b712;
+  color: #0d222c;
 }
 
 /* About / Visit Us */
