@@ -659,7 +659,7 @@ initEmblems();
 initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
 
-fetch('products.json?v=16')
+fetch('products.json?v=18')
   .then(response => {
     if (!response.ok) throw new Error('Could not load product list');
     return response.json();
@@ -677,7 +677,21 @@ fetch('products.json?v=16')
   });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
+  window.addEventListener('load', () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.register('service-worker.js?v=34', { updateViaCache: 'none' })
+      .then(registration => registration.update().catch(() => {}))
+      .catch(() => {});
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('pearl-sw-reloaded') === '34') return;
+        sessionStorage.setItem('pearl-sw-reloaded', '34');
+      } catch {}
+      location.reload();
+    });
+  });
 }
 
 window.addEventListener('hashchange', showProductFromHash);

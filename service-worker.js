@@ -1,13 +1,14 @@
-const CACHE_NAME = 'pearl-pets-v33';
+const CACHE_NAME = 'pearl-pets-v34';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css?v=17',
-  './ocean-theme.css?v=17',
-  './app.js?v=17',
-  './products.json?v=16',
-  './manifest.webmanifest',
+  './styles.css?v=18',
+  './ocean-theme.css?v=18',
+  './app.js?v=18',
+  './products.json?v=18',
+  './manifest.webmanifest?v=18',
   './assets/pearl-logo.png',
+  './assets/pearl-logo.png?v=18',
   './assets/pearl-icon.svg',
   './assets/hero-showroom.jpg',
   './assets/zone-aquarium.jpg',
@@ -39,21 +40,51 @@ const APP_FILES = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
 });
+
+function networkFirst(request, fallbackUrl) {
+  return fetch(request, { cache: 'no-store' })
+    .then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    })
+    .catch(() => caches.match(request).then(cached => cached || (fallbackUrl ? caches.match(fallbackUrl) : Response.error())));
+}
 
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-    }
-    return response;
-  }).catch(() => request.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate' || url.pathname.endsWith('/products.json')) {
+    event.respondWith(networkFirst(request, request.mode === 'navigate' ? './index.html' : undefined));
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => Response.error()))
+  );
 });
