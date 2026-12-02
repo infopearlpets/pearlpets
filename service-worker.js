@@ -1,14 +1,14 @@
-const CACHE_NAME = 'pearl-pets-v36';
+const CACHE_NAME = 'pearl-pets-v37';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css?v=20',
-  './ocean-theme.css?v=20',
-  './app.js?v=20',
-  './products.json?v=20',
-  './manifest.webmanifest?v=20',
+  './styles.css?v=21',
+  './ocean-theme.css?v=21',
+  './app.js?v=21',
+  './products.json?v=21',
+  './manifest.webmanifest?v=21',
   './assets/app-icon-192.png',
-  './assets/app-icon-192.png?v=20',
+  './assets/app-icon-192.png?v=21',
   './assets/app-icon-512.png',
   './assets/pearl-logo.png',
   './assets/pearl-icon.svg',

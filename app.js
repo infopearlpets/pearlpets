@@ -660,33 +660,73 @@ function initInstallApp() {
   const installTip = document.getElementById('install-app-tip');
   if (!installBtn) return;
 
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  if (isStandalone) {
+  const INSTALLED_KEY = 'pearl-app-installed';
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: minimal-ui)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith('android-app://');
+
+  const hideInstallUI = () => {
     installBtn.hidden = true;
+    if (installTip) installTip.hidden = true;
+  };
+
+  const markInstalled = () => {
+    try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+    hideInstallUI();
+  };
+
+  if (isStandalone) {
+    markInstalled();
     return;
   }
 
+  let wasInstalled = false;
+  try { wasInstalled = localStorage.getItem(INSTALLED_KEY) === '1'; } catch {}
+  if (wasInstalled) hideInstallUI();
+
+  if (typeof navigator.getInstalledRelatedApps === 'function') {
+    navigator.getInstalledRelatedApps()
+      .then(apps => {
+        if (Array.isArray(apps) && apps.length > 0) markInstalled();
+      })
+      .catch(() => {});
+  }
+
   let deferredPrompt = null;
+  const supportsInstallPrompt = 'onbeforeinstallprompt' in window;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (!supportsInstallPrompt && isIOS && !wasInstalled) {
+    installBtn.hidden = false;
+  }
+
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     deferredPrompt = event;
+    try { localStorage.removeItem(INSTALLED_KEY); } catch {}
+    installBtn.hidden = false;
   });
 
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
-    installBtn.hidden = true;
-    if (installTip) installTip.hidden = true;
+    markInstalled();
   });
 
   installBtn.addEventListener('click', async () => {
     if (deferredPrompt) {
       deferredPrompt.prompt();
-      try { await deferredPrompt.userChoice; } catch {}
+      try {
+        const choice = await deferredPrompt.userChoice;
+        if (choice?.outcome === 'accepted') markInstalled();
+      } catch {}
       deferredPrompt = null;
       return;
     }
     if (installTip) {
-      installTip.textContent = 'To install Pearl Pets App: open your browser menu (⋮ or Share) and tap "Add to Home screen" or "Install app".';
+      installTip.textContent = 'To install Pearl Pets App: tap Share (↑) or browser menu (⋮) and choose "Add to Home screen".';
       installTip.hidden = false;
     }
   });
@@ -697,7 +737,7 @@ initInstallApp();
 initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
 
-fetch('products.json?v=20')
+fetch('products.json?v=21')
   .then(response => {
     if (!response.ok) throw new Error('Could not load product list');
     return response.json();
@@ -717,15 +757,15 @@ fetch('products.json?v=20')
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     const hadController = Boolean(navigator.serviceWorker.controller);
-    navigator.serviceWorker.register('service-worker.js?v=36', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('service-worker.js?v=37', { updateViaCache: 'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(() => {});
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('pearl-sw-reloaded') === '36') return;
-        sessionStorage.setItem('pearl-sw-reloaded', '36');
+        if (sessionStorage.getItem('pearl-sw-reloaded') === '37') return;
+        sessionStorage.setItem('pearl-sw-reloaded', '37');
       } catch {}
       location.reload();
     });
