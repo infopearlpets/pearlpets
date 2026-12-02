@@ -1,11 +1,11 @@
-const CACHE_NAME = 'pearl-pets-v31';
+const CACHE_NAME = 'pearl-pets-v32';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css?v=15',
+  './styles.css?v=16',
   './ocean-theme.css?v=15',
-  './app.js?v=14',
-  './products.json?v=12',
+  './app.js?v=16',
+  './products.json?v=16',
   './manifest.webmanifest',
   './assets/pearl-logo.png',
   './assets/pearl-icon.svg',
@@ -16,7 +16,26 @@ const APP_FILES = [
   './assets/zone-small-pets.jpg',
   './assets/prod-feather-wand.jpg',
   './assets/prod-fish-flakes.jpg',
-  './assets/prod-water-care.jpg'
+  './assets/prod-water-care.jpg',
+  './assets/prod-wall-aquarium.jpg',
+  './assets/prod-aquarium-stand.jpg',
+  './assets/prod-betta-fish.jpg',
+  './assets/pet-chicken.jpg',
+  './assets/pet-gini-fowl.jpg',
+  './assets/pet-emu.jpg',
+  './assets/pet-pigeon.jpg',
+  './assets/pet-mice.jpg',
+  './assets/pet-cockatiel.jpg',
+  './assets/pet-conure.jpg',
+  './assets/pet-parrot.jpg',
+  './assets/pet-budgie.jpg',
+  './assets/pet-finches.jpg',
+  './assets/pet-angelfish.jpg',
+  './assets/pet-flowerhorn.jpg',
+  './assets/pet-koi.jpg',
+  './assets/pet-water-plants.jpg',
+  './assets/pet-dog-food.jpg',
+  './assets/pet-rabbit.jpg'
 ];
 
 self.addEventListener('install', event => {

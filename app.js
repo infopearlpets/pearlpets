@@ -490,7 +490,7 @@ function renderProducts() {
   const filtered = products.filter(item =>
     (!focusedSectionId || item.sectionId === focusedSectionId) &&
     (activeCategory === 'All the good stuff' || item.category === activeCategory) &&
-    `${item.title} ${item.description} ${item.category}`.toLocaleLowerCase().includes(query)
+    `${item.title} ${item.description} ${item.category} ${item.keywords || ''} ${item.ml?.title || ''} ${item.ml?.description || ''}`.toLocaleLowerCase().includes(query)
   );
   count.textContent = `${filtered.length} ${filtered.length === 1 ? 'showroom find' : 'showroom finds'}`;
   if (!filtered.length) {
@@ -649,7 +649,7 @@ initEmblems();
 initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
 
-fetch('products.json?v=12')
+fetch('products.json?v=16')
   .then(response => {
     if (!response.ok) throw new Error('Could not load product list');
     return response.json();

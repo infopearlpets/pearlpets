@@ -487,8 +487,8 @@ input:focus-visible {
 
 .zones-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .zone-card {
@@ -497,7 +497,7 @@ input:focus-visible {
   border: 0;
   border-radius: 22px;
   overflow: hidden;
-  height: 320px;
+  height: 280px;
   text-align: left;
   cursor: pointer;
   background: #072836;

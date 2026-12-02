@@ -1,11 +1,12 @@
 {
   "store": "Pearl Pets & Aquarium",
-  "version": 5,
+  "version": 6,
   "products": [
     {
       "id": "oscar-fish",
       "title": "Oscar",
       "category": "Fish",
+      "keywords": "oscar cichlid tiger lemon aquarium fish water fish",
       "description": "The oscar (Astronotus ocellatus) is a South American cichlid also known as the tiger oscar, velvet cichlid, or marble cichlid. It is a popular aquarium fish.",
       "sectionId": "oscar",
       "googleSearchUrl": "https://www.google.com/search?q=Oscar+fish",
@@ -20,45 +21,75 @@
       "id": "Goldfish",
       "title": "Goldfish",
       "category": "Fish",
-      "description": "The goldfish is a freshwater fish in the family Cyprinidae of the order Cypriniformes. It is commonly kept as a pet in indoor aquariums, and is one of the most popular aquarium fish. Goldfish released into the wild have become an invasive pest in parts of North America and Australia.",
+      "keywords": "goldfish black moor pearl scale freshwater fish",
+      "description": "The goldfish is a freshwater fish in the family Cyprinidae. Graceful varieties like Fantail, Black Moor, and Pearl Scale bring warm golden movement to indoor aquariums.",
       "sectionId": "Goldfish",
-      "googleSearchUrl": "https://www.google.com/search?q=Goldfish",
+      "googleSearchUrl": "https://www.google.com/search?q=Goldfish+aquarium",
       "images": [
         {"name":"Gold Fish", "link":"https://upload.wikimedia.org/wikipedia/commons/6/65/Gold_fish1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"},
         {"name":"Black moor", "link":"https://upload.wikimedia.org/wikipedia/commons/0/0a/Black_Moor_Goldfish.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"},
         {"name":"Pearl scale", "link":"https://upload.wikimedia.org/wikipedia/commons/d/dd/Goldfish_Pearl_Scale.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"}
       ],
-      "ml": {"title": "സ്വർണ്ണമത്സ്യം", "category": "മത്സ്യം", "description": "മനുഷ്യൻ വളർത്താൻ തുടങ്ങിയ ഏറ്റവും ആദ്യത്തെ വളർത്തു മത്സ്യം ആണ് സ്വർണ മത്സ്യങ്ങൾ. ശുദ്ധജലമത്സ്യം ആയ ഇവ കാർപ്പ് കുടുംബത്തിൽ പെട്ടവയാണ് . ഏഷ്യൻ വംശജർ ആയ ഇവയെ ഏകദേശം ആയിരം വർഷം മുൻപ് ചൈനയിൽ ആണ് ആദ്യം വളർത്താൻ തുടങ്ങിയത്. അതിൽ പിന്നെ കുറയേ ഏറെ സങ്കര ഇനം സ്വർണമത്സ്യം ഉരുത്തിരിഞ്ഞിടുണ്ട്."}
+      "ml": {"title": "സ്വർണ്ണമത്സ്യം", "category": "മത്സ്യം", "description": "ശുദ്ധജല അക്വേറിയങ്ങളിൽ വളർത്താൻ ഏറെ പ്രിയപ്പെട്ട സ്വർണ്ണ മത്സ്യങ്ങൾ. ഫാൻടെയിൽ, ബ്ലാക്ക് മൂർ, പേൾ സ്കെയിൽ തുടങ്ങിയ മനോഹര ഇനങ്ങൾ."}
     },
     {
-      "id": "aquarium-plants",
-      "title": "Little Green Aquascape",
+      "id": "betta-and-guppy",
+      "title": "Betta & Guppy Community Fish",
       "category": "Fish",
-      "description": "Add a natural-looking touch of greenery and interesting places to explore in your aquarium.",
-      "sectionId": "aquarium-plants",
-      "googleSearchUrl": "https://www.google.com/search?q=Aquarium+plants+aquascape",
+      "keywords": "betta fighter fish guppy molly platy neon tetra freshwater fish",
+      "description": "Jewel-toned Halfmoon Bettas and colorful Rainbow Guppies that bring dazzling fins and peaceful motion to planted home tanks.",
+      "sectionId": "betta-and-guppy",
+      "googleSearchUrl": "https://www.google.com/search?q=Betta+and+guppy+aquarium+fish",
       "images": [
-        {"name":"Planted Aquascape", "link":"assets/zone-aquarium.jpg"},
-        {"name":"Showroom Display", "link":"assets/hero-showroom.jpg"}
+        {"name":"Betta & Guppies", "link":"assets/prod-betta-fish.jpg"}
       ],
-      "ml": {"title": "ചെറിയ പച്ച അക്വാസ്കേപ്പ്", "category": "മത്സ്യങ്ങൾക്ക്", "description": "നിങ്ങളുടെ അക്വേറിയത്തിലേക്ക് സ്വാഭാവിക പച്ചപ്പും മത്സ്യങ്ങൾക്ക് പര്യവേക്ഷണം ചെയ്യാനുള്ള രസകരമായ ഇടങ്ങളും ചേർക്കുക."}
+      "ml": {"title": "ബെറ്റയും ഗപ്പി മത്സ്യങ്ങളും", "category": "മത്സ്യം", "description": "അക്വേറിയങ്ങൾക്ക് നിറവും ചാരുതയും നൽകുന്ന മനോഹരമായ ബെറ്റ (ഫൈറ്റർ) മത്സ്യങ്ങളും വർണ്ണാഭമായ ഗപ്പികളും."}
     },
     {
-      "id": "aquarium-fish-food",
-      "title": "Tropical Fish Flakes",
+      "id": "freshwater-angelfish",
+      "title": "Freshwater Angelfish",
       "category": "Fish",
-      "description": "A convenient everyday meal for many tropical aquarium fish. Feed small portions your fish can finish.",
-      "sectionId": "aquarium-fish-food",
-      "googleSearchUrl": "https://www.google.com/search?q=Tropical+fish+flakes",
+      "keywords": "angelfish koi angel discus community water fish",
+      "description": "Graceful triangular-finned Angelfish that glide calmly through tall planted aquariums and bring dramatic showroom elegance.",
+      "sectionId": "freshwater-angelfish",
+      "googleSearchUrl": "https://www.google.com/search?q=Freshwater+angelfish+aquarium",
       "images": [
-        {"name":"Tropical Fish Flakes", "link":"assets/prod-fish-flakes.jpg"}
+        {"name":"Koi Angelfish", "link":"assets/pet-angelfish.jpg"},
+        {"name":"Showroom Display", "link":"assets/zone-aquarium.jpg"}
       ],
-      "ml": {"title": "ട്രോപ്പിക്കൽ മത്സ്യ ഫ്ലേക്സ്", "category": "മത്സ്യങ്ങൾക്ക്", "description": "പല ട്രോപ്പിക്കൽ അക്വേറിയം മത്സ്യങ്ങൾക്കും അനുയോജ്യമായ ദൈനംദിന ഭക്ഷണം. മത്സ്യങ്ങൾക്ക് തീർക്കാൻ കഴിയുന്ന ചെറിയ അളവുകളിൽ നൽകുക."}
+      "ml": {"title": "ഏഞ്ചൽ മത്സ്യം", "category": "മത്സ്യം", "description": "വലിയ അക്വേറിയങ്ങളിൽ ശാന്തമായി നീന്തിത്തുടിക്കുന്ന മനോഹരമായ ചിറകുകളുള്ള ഏഞ്ചൽ മത്സ്യങ്ങൾ."}
+    },
+    {
+      "id": "flowerhorn-cichlid",
+      "title": "Flowerhorn Cichlid",
+      "category": "Fish",
+      "keywords": "flowerhorn red dragon cichlid interactive aquarium fish",
+      "description": "Bold, interactive ornamental cichlids prized for their vibrant red-and-pearl markings and lively personality.",
+      "sectionId": "flowerhorn-cichlid",
+      "googleSearchUrl": "https://www.google.com/search?q=Flowerhorn+cichlid+fish",
+      "images": [
+        {"name":"Flowerhorn", "link":"assets/pet-flowerhorn.jpg"}
+      ],
+      "ml": {"title": "ഫ്ലവർഹോൺ മത്സ്യം", "category": "മത്സ്യം", "description": "ആകർഷകമായ ചുവപ്പും മുത്തുമണി പോലുള്ള അടയാളങ്ങളുമുള്ള, ഉടമയുമായി വേഗത്തിൽ ഇണങ്ങുന്ന പ്രശസ്ത അക്വേറിയം മത്സ്യം."}
+    },
+    {
+      "id": "koi-carp",
+      "title": "Ornamental Koi Carp",
+      "category": "Fish",
+      "keywords": "koi nishikigoi pond carp ornamental water fish",
+      "description": "Vibrant Kohaku and Ogon Koi carp ideal for backyard garden ponds, water features, and spacious display tanks.",
+      "sectionId": "koi-carp",
+      "googleSearchUrl": "https://www.google.com/search?q=Ornamental+Koi+fish",
+      "images": [
+        {"name":"Nishikigoi Koi", "link":"assets/pet-koi.jpg"}
+      ],
+      "ml": {"title": "കോയ് കാർപ്പ് മത്സ്യം", "category": "മത്സ്യം", "description": "കുളങ്ങൾക്കും വലിയ അക്വേറിയങ്ങൾക്കും അനുയോജ്യമായ വർണ്ണാഭമായ കോയ് കാർപ്പ് മത്സ്യങ്ങൾ."}
     },
     {
       "id": "water-care-kit",
       "title": "Aquarium Water Care",
       "category": "Fish",
+      "keywords": "water conditioner bacteria test kit aquarium filter care",
       "description": "Simple water care helps make a healthier home for aquarium life. Follow product directions and test regularly.",
       "sectionId": "water-care-kit",
       "googleSearchUrl": "https://www.google.com/search?q=Aquarium+water+care+fish",
@@ -69,21 +100,237 @@
       "ml": {"title": "അക്വേറിയം ജല സംരക്ഷണം", "category": "മത്സ്യങ്ങൾക്ക്", "description": "ലളിതമായ ജലപരിചരണം അക്വേറിയം ജീവികൾക്ക് ആരോഗ്യകരമായ വാസസ്ഥലം സൃഷ്ടിക്കാൻ സഹായിക്കുന്നു. ഉൽപ്പന്ന നിർദേശങ്ങൾ പാലിച്ച് പതിവായി പരിശോധിക്കുക."}
     },
     {
-      "id": "wholesome-cat-food",
-      "title": "Wholesome Cat Food",
-      "category": "cats",
-      "description": "A tasty, nourishing bowl for curious cats, whether they rule the sofa or patrol the windowsill.",
-      "sectionId": "wholesome-cat-food",
-      "googleSearchUrl": "https://www.google.com/search?q=Wholesome+cat+food",
+      "id": "water-plants",
+      "title": "Live Water Plants",
+      "category": "Aquarium Setup",
+      "keywords": "water plants aquatic plants anubias java fern amazon sword vallisneria",
+      "description": "Healthy submerged aquarium plants such as Anubias, Java Fern, and Amazon Sword that oxygenate water naturally and give fish lush hiding spots.",
+      "sectionId": "water-plants",
+      "googleSearchUrl": "https://www.google.com/search?q=Live+aquarium+water+plants",
       "images": [
-        {"name":"Wholesome Cat Food", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/960px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg"}
+        {"name":"Anubias Water Plants", "link":"assets/pet-water-plants.jpg"},
+        {"name":"Planted Aquascape", "link":"assets/zone-aquarium.jpg"}
       ],
-      "ml": {"title": "പോഷകസമൃദ്ധമായ പൂച്ചഭക്ഷണം", "category": "പൂച്ചകൾക്ക്", "description": "സോഫയിൽ ഭരിക്കുകയോ ജനാലക്കരികിൽ കാവൽ നിൽക്കുകയോ ചെയ്യുന്ന കൗതുകമുള്ള പൂച്ചകൾക്കായി രുചികരവും പോഷകപ്രദവുമായ ഭക്ഷണം."}
+      "ml": {"title": "അക്വേറിയം ജലസസ്യങ്ങൾ", "category": "അക്വേറിയം സജ്ജീകരണം", "description": "അക്വേറിയത്തിലെ വെള്ളം ശുദ്ധമാക്കാനും മത്സ്യങ്ങൾക്ക് സ്വാഭാവിക തണലും ഭംഗിയും നൽകാനും അനുയോജ്യമായ ജീവനുള്ള ജലസസ്യങ്ങൾ."}
+    },
+    {
+      "id": "aquarium-plants",
+      "title": "Planted Aquascape Setup",
+      "category": "Aquarium Setup",
+      "keywords": "aquascape driftwood stones planted tank setup",
+      "description": "Complete natural-looking aquascaping with driftwood, river stones, substrate, and thriving greenery tailored to your tank size.",
+      "sectionId": "aquarium-plants",
+      "googleSearchUrl": "https://www.google.com/search?q=Planted+aquascape+setup",
+      "images": [
+        {"name":"Planted Aquascape", "link":"assets/zone-aquarium.jpg"},
+        {"name":"Showroom Display", "link":"assets/hero-showroom.jpg"}
+      ],
+      "ml": {"title": "അക്വാസ്കേപ്പ് ഡിസൈൻ", "category": "അക്വേറിയം സജ്ജീകരണം", "description": "ഡ്രിഫ്റ്റ്‌വുഡ്, കല്ലുകൾ, പച്ചപ്പ് നിറഞ്ഞ സസ്യങ്ങൾ എന്നിവ ചേർന്ന മനോഹരമായ അക്വാസ്കേപ്പ് സജ്ജീകരണം."}
+    },
+    {
+      "id": "aquarium-stands",
+      "title": "Aquarium Stands & Cabinets",
+      "category": "Aquarium Setup",
+      "keywords": "aquarium stand cabinet table metal wood frame",
+      "description": "Sturdy, moisture-resistant wooden and steel aquarium stands with clean cabinet storage for filters, air pumps, and fish supplies.",
+      "sectionId": "aquarium-stands",
+      "googleSearchUrl": "https://www.google.com/search?q=Aquarium+cabinet+stand",
+      "images": [
+        {"name":"Oak & Matte Stand", "link":"assets/prod-aquarium-stand.jpg"}
+      ],
+      "ml": {"title": "അക്വേറിയം സ്റ്റാൻഡുകളും കാബിനറ്റുകളും", "category": "അക്വേറിയം സജ്ജീകരണം", "description": "ഫിൽട്ടറുകളും ഭക്ഷണവും സൂക്ഷിക്കാനുള്ള കാബിനറ്റുകളോട് കൂടിയ കരുത്തുറ്റ അക്വേറിയം സ്റ്റാൻഡുകൾ."}
+    },
+    {
+      "id": "aquarium-tops",
+      "title": "Aquarium LED Tops & Hoods",
+      "category": "Aquarium Setup",
+      "keywords": "aquarium top cover hood led light lid",
+      "description": "Protective tank covers, glass tops, and bright full-spectrum LED aquarium light hoods that keep fish safe and make plants and colors glow.",
+      "sectionId": "aquarium-tops",
+      "googleSearchUrl": "https://www.google.com/search?q=Aquarium+LED+top+hood+cover",
+      "images": [
+        {"name":"Slim LED Top", "link":"assets/prod-aquarium-stand.jpg"},
+        {"name":"Showroom Lighting", "link":"assets/zone-aquarium.jpg"}
+      ],
+      "ml": {"title": "അക്വേറിയം ടോപ്പുകളും എൽ.ഇ.ഡി ലൈറ്റുകളും", "category": "അക്വേറിയം സജ്ജീകരണം", "description": "മത്സ്യങ്ങളുടെ സുരക്ഷയ്ക്കും ചെടികളുടെ വളർച്ചയ്ക്കും അക്വേറിയത്തിന് തിളക്കമേകുന്ന ടോപ്പ് കവറുകളും എൽ.ഇ.ഡി ഹുഡുകളും."}
+    },
+    {
+      "id": "wall-aquarium",
+      "title": "Wall-Mounted Aquariums",
+      "category": "Aquarium Setup",
+      "keywords": "wall aquarium hanging tank living art frame",
+      "description": "Space-saving wall-mounted aquariums framed like living artwork — ideal for living rooms, offices, and reception walls.",
+      "sectionId": "wall-aquarium",
+      "googleSearchUrl": "https://www.google.com/search?q=Wall+mounted+aquarium+tank",
+      "images": [
+        {"name":"Wall-Mounted Tank", "link":"assets/prod-wall-aquarium.jpg"}
+      ],
+      "ml": {"title": "വാൾ അക്വേറിയം", "category": "അക്വേറിയം സജ്ജീകരണം", "description": "വീടുകളിലും ഓഫീസുകളിലും ചുവരിൽ മനോഹരമായ ചിത്രം പോലെ സ്ഥാപിക്കാവുന്ന ആധുനിക വാൾ അക്വേറിയങ്ങൾ."}
+    },
+    {
+      "id": "cockatiel-bird",
+      "title": "Cockatiel (Cocktail)",
+      "category": "Birds",
+      "keywords": "cockatiel cocktail bird crested whistle friendly pet bird",
+      "description": "Gentle, affectionate crested birds famous for whistling cheerful tunes and perching happily on your finger or shoulder.",
+      "sectionId": "cockatiel-bird",
+      "googleSearchUrl": "https://www.google.com/search?q=Cockatiel+pet+bird",
+      "images": [
+        {"name":"Friendly Cockatiel", "link":"assets/pet-cockatiel.jpg"}
+      ],
+      "ml": {"title": "കോക്കറ്റെയിൽ പക്ഷി", "category": "പക്ഷികൾ", "description": "മനോഹരമായി ചൂളം വിളിക്കുകയും ആളുകളോട് വേഗത്തിൽ ഇണങ്ങുകയും ചെയ്യുന്ന സൗമ്യരായ കോക്കറ്റെയിൽ പക്ഷികൾ."}
+    },
+    {
+      "id": "sun-conure",
+      "title": "Sun Conure",
+      "category": "Birds",
+      "keywords": "conure conur sun conure green cheek colorful parrot",
+      "description": "Vibrant, playful, and deeply social companion birds bursting with golden-orange feathers and curious personality.",
+      "sectionId": "sun-conure",
+      "googleSearchUrl": "https://www.google.com/search?q=Sun+conure+pet+bird",
+      "images": [
+        {"name":"Sun Conure", "link":"assets/pet-conure.jpg"}
+      ],
+      "ml": {"title": "സൺ കോണൂർ", "category": "പക്ഷികൾ", "description": "തിളക്കമുള്ള മഞ്ഞയും ഓറഞ്ചും തൂവലുകളുള്ളതും കളിയായ സ്വഭാവമുള്ളതുമായ സൺ കോണൂർ പക്ഷികൾ."}
+    },
+    {
+      "id": "pet-parrots",
+      "title": "Parrots, Lovebirds & Budgies",
+      "category": "Birds",
+      "keywords": "parrot parakeet budgie lovebird ringneck colorful bird",
+      "description": "Cheerful pet parrots, budgerigars, and peach-faced lovebirds that fill homes with lively chatter and bright plumage.",
+      "sectionId": "pet-parrots",
+      "googleSearchUrl": "https://www.google.com/search?q=Pet+parrots+lovebirds+budgies",
+      "images": [
+        {"name":"Green Parrot", "link":"assets/pet-parrot.jpg"},
+        {"name":"Budgerigar", "link":"assets/pet-budgie.jpg"},
+        {"name":"Lovebirds & Budgies", "link":"assets/zone-birds.jpg"}
+      ],
+      "ml": {"title": "തത്തകൾ, ലവ് ബേർഡ്സ് & ബഡ്ജീസ്", "category": "പക്ഷികൾ", "description": "വീട്ടിൽ ഉന്മേഷവും സന്തോഷവും നിറയ്ക്കുന്ന വർണ്ണാഭമായ തത്തകളും ലവ് ബേർഡ്സും ബഡ്ജികളും."}
+    },
+    {
+      "id": "zebra-finches",
+      "title": "Finches (Zebra & Society)",
+      "category": "Birds",
+      "keywords": "finches finch zebra finch society finch aviary",
+      "description": "Charming, active little songbirds with cute orange beaks and gentle chirps, wonderful to keep in cheerful pairs or aviary groups.",
+      "sectionId": "zebra-finches",
+      "googleSearchUrl": "https://www.google.com/search?q=Zebra+finches+pet+birds",
+      "images": [
+        {"name":"Zebra Finch", "link":"assets/pet-finches.jpg"}
+      ],
+      "ml": {"title": "ഫിഞ്ചസ് പക്ഷികൾ", "category": "പക്ഷികൾ", "description": "മധുരമായ ശബ്ദവും ഓറഞ്ച് കൊക്കുകളുമുള്ള സീബ്ര ഫിഞ്ചസ് ഉൾപ്പെടെയുള്ള ചെറുപക്ഷികൾ."}
+    },
+    {
+      "id": "fancy-pigeon",
+      "title": "Fancy Pigeons",
+      "category": "Birds",
+      "keywords": "pigeon pegion fantail pigeon homing dove bird",
+      "description": "Graceful fancy pigeons including Indian Fantails and gentle homing breeds with feathered tails and calm temperaments.",
+      "sectionId": "fancy-pigeon",
+      "googleSearchUrl": "https://www.google.com/search?q=Fancy+fantail+pigeon",
+      "images": [
+        {"name":"Fantail Pigeon", "link":"assets/pet-pigeon.jpg"}
+      ],
+      "ml": {"title": "ഫാൻസി പ്രാവുകൾ", "category": "പക്ഷികൾ", "description": "വിടർന്ന വാലുകളും ശാന്തമായ സ്വഭാവവുമുള്ള മനോഹരമായ ഫാൻടെയിൽ പ്രാവുകൾ."}
+    },
+    {
+      "id": "bird-perch",
+      "title": "Natural Bird Perch",
+      "category": "Birds",
+      "keywords": "bird perch wood cage swing branch",
+      "description": "A comfortable place to perch, rest and keep an eye on everything. Choose a size suited to your bird.",
+      "sectionId": "bird-perch",
+      "googleSearchUrl": "https://www.google.com/search?q=Natural+bird+perch",
+      "images": [
+        {"name":"Natural Driftwood Perch", "link":"assets/zone-birds.jpg"}
+      ],
+      "ml": {"title": "പ്രകൃതിദത്ത പക്ഷി ഇരിപ്പിടം", "category": "പക്ഷികൾ", "description": "വിശ്രമിക്കാനും ഇരിക്കാനും ചുറ്റുപാടുകൾ കാണാനും സുഖകരമായ ഇടം. നിങ്ങളുടെ പക്ഷിക്ക് യോജിച്ച വലുപ്പം തിരഞ്ഞെടുക്കുക."}
+    },
+    {
+      "id": "country-chicken",
+      "title": "Country & Ornamental Chickens",
+      "category": "Farm & Poultry",
+      "keywords": "chicken hen rooster chicks backyard poultry ornamental fowl",
+      "description": "Healthy backyard hens, chicks, and ornamental chicken varieties suited for home gardens and hobby farms.",
+      "sectionId": "country-chicken",
+      "googleSearchUrl": "https://www.google.com/search?q=Backyard+ornamental+chicken+breeds",
+      "images": [
+        {"name":"Backyard Chickens", "link":"assets/pet-chicken.jpg"}
+      ],
+      "ml": {"title": "കോഴികളും അലങ്കാരക്കോഴികളും", "category": "ഫാം & പൗൾട്രി", "description": "വീട്ടുവളപ്പിൽ വളർത്താൻ അനുയോജ്യമായ നാടൻ കോഴികളും അലങ്കാരക്കോഴികളും കുഞ്ഞുങ്ങളും."}
+    },
+    {
+      "id": "gini-guinea-fowl",
+      "title": "Guinea Fowl (Gini)",
+      "category": "Farm & Poultry",
+      "keywords": "gini guinea fowl pearl guinea bird farm poultry",
+      "description": "Hardy, pearl-spotted Guinea Fowl ('Gini') loved for backyard pest control, alert nature, and distinctive speckled feathers.",
+      "sectionId": "gini-guinea-fowl",
+      "googleSearchUrl": "https://www.google.com/search?q=Helmeted+guinea+fowl",
+      "images": [
+        {"name":"Pearl Guinea Fowl", "link":"assets/pet-gini-fowl.jpg"}
+      ],
+      "ml": {"title": "ഗിനിക്കോഴി (ഗിനി)", "category": "ഫാം & പൗൾട്രി", "description": "കീടങ്ങളെ നിയന്ത്രിക്കാൻ സഹായിക്കുന്നതും ആകർഷകമായ പുള്ളിത്തൂവലുകളുമുള്ള ഗിനിക്കോഴികൾ."}
+    },
+    {
+      "id": "emu-bird",
+      "title": "Emu",
+      "category": "Farm & Poultry",
+      "keywords": "emu ratite farm bird chicks emu care",
+      "description": "Remarkable, curious Emus raised for spacious farm sanctuaries, with guidance on proper fencing, shelter, and nutrition.",
+      "sectionId": "emu-bird",
+      "googleSearchUrl": "https://www.google.com/search?q=Emu+farm+bird",
+      "images": [
+        {"name":"Friendly Emu", "link":"assets/pet-emu.jpg"}
+      ],
+      "ml": {"title": "എമു പക്ഷി", "category": "ഫാം & പൗൾട്രി", "description": "വിശാലമായ ഫാമുകളിൽ വളർത്തുന്ന കൗതുകമുണർത്തുന്ന വലിയ പക്ഷിയായ എമുവും പരിപാലന നിർദേശങ്ങളും."}
+    },
+    {
+      "id": "pet-rabbit",
+      "title": "Pet Rabbits",
+      "category": "Small Pets",
+      "keywords": "rabbit bunny holland lop dwarf rabbit pet",
+      "description": "Soft, gentle pet rabbits and bunnies ready for cozy hutches, fresh hay, and loving family homes.",
+      "sectionId": "pet-rabbit",
+      "googleSearchUrl": "https://www.google.com/search?q=Pet+rabbit+care",
+      "images": [
+        {"name":"Cute Pet Rabbit", "link":"assets/pet-rabbit.jpg"},
+        {"name":"Bunny & Meadow Hay", "link":"assets/zone-small-pets.jpg"}
+      ],
+      "ml": {"title": "വളർത്തു മുയലുകൾ", "category": "ചെറിയ വളർത്തുമൃഗങ്ങൾ", "description": "കുടുംബങ്ങളോട് വേഗത്തിൽ ഇണങ്ങുന്ന മൃദുലവും ശാന്തരുമായ വളർത്തു മുയലുകൾ."}
+    },
+    {
+      "id": "guinea-pig-gini",
+      "title": "Guinea Pig (Gini Pig)",
+      "category": "Small Pets",
+      "keywords": "gini guinea pig cavy small pet furry companion",
+      "description": "Social, squeaky little Guinea Pigs that love fresh leafy greens, meadow hay, and cozy wooden hideouts.",
+      "sectionId": "guinea-pig-gini",
+      "googleSearchUrl": "https://www.google.com/search?q=Guinea+pig+pet+care",
+      "images": [
+        {"name":"Guinea Pig & Bunny", "link":"assets/zone-small-pets.jpg"}
+      ],
+      "ml": {"title": "ഗിനിപ്പന്നി (ഗിനി പിഗ്)", "category": "ചെറിയ വളർത്തുമൃഗങ്ങൾ", "description": "പച്ചക്കറികളും വൈക്കോലും ഇഷ്ടപ്പെടുന്ന സൗമ്യരും കൂട്ടുകൂടുന്നവരുമായ ഗിനിപ്പന്നികൾ."}
+    },
+    {
+      "id": "fancy-mice",
+      "title": "Fancy Mice",
+      "category": "Small Pets",
+      "keywords": "mice mouse fancy mouse white mouse rodent small pet",
+      "description": "Clean, curious, and tiny Fancy Mice in white, spotted, and satin coats — playful explorers for well-ventilated habitats.",
+      "sectionId": "fancy-mice",
+      "googleSearchUrl": "https://www.google.com/search?q=Fancy+mice+pet+care",
+      "images": [
+        {"name":"Fancy Mice", "link":"assets/pet-mice.jpg"}
+      ],
+      "ml": {"title": "ഫാൻസി എലികൾ", "category": "ചെറിയ വളർത്തുമൃഗങ്ങൾ", "description": "ചെറുതും കൗതുകമുള്ളതുമായ വിവിധ നിറങ്ങളിലുള്ള ഫാൻസി വളർത്തു എലികൾ."}
     },
     {
       "id": "scratch-and-stretch",
       "title": "Scratch & Stretch Post",
-      "category": "cats",
+      "category": "Cats",
+      "keywords": "cat scratching post sisal tree toy",
       "description": "A sturdy spot for stretching, scratching and surveying the kingdom from a very important vantage point.",
       "sectionId": "scratch-and-stretch",
       "googleSearchUrl": "https://www.google.com/search?q=Scratch+and+stretch+cat+post",
@@ -91,12 +338,13 @@
         {"name":"Cat Lounge", "link":"assets/zone-cats.jpg"},
         {"name":"Window Perch", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Lotus-Espresso-Full-Final-window-a.jpg/960px-Lotus-Espresso-Full-Final-window-a.jpg"}
       ],
-      "ml": {"title": "ചുരണ്ടാനും നീട്ടാനും പോസ്റ്റ്", "category": "പൂച്ചകൾക്ക്", "description": "നീട്ടാനും ചുരണ്ടാനും സ്വന്തം പ്രദേശം നിരീക്ഷിക്കാനും കരുത്തുറ്റ ഇടം. നിങ്ങളുടെ പൂച്ചയ്ക്ക് അനുയോജ്യമായ വലുപ്പം തിരഞ്ഞെടുക്കുക."}
+      "ml": {"title": "ചുരണ്ടാനും നീട്ടാനും പോസ്റ്റ്", "category": "പൂച്ചകൾ", "description": "നീട്ടാനും ചുരണ്ടാനും സ്വന്തം പ്രദേശം നിരീക്ഷിക്കാനും കരുത്തുറ്റ ഇടം. നിങ്ങളുടെ പൂച്ചയ്ക്ക് അനുയോജ്യമായ വലുപ്പം തിരഞ്ഞെടുക്കുക."}
     },
     {
       "id": "feather-chaser",
       "title": "Feather Chaser Wand",
-      "category": "cats",
+      "category": "Cats",
+      "keywords": "cat toy feather wand interactive play",
       "description": "A little flutter, a playful pounce, and a whole lot of happy zoomies. Made for interactive play together.",
       "sectionId": "feather-chaser",
       "googleSearchUrl": "https://www.google.com/search?q=Feather+chaser+cat+wand",
@@ -104,44 +352,86 @@
         {"name":"Feather Chaser Wand", "link":"assets/prod-feather-wand.jpg"},
         {"name":"Playtime Lounge", "link":"assets/zone-cats.jpg"}
       ],
-      "ml": {"title": "തൂവൽ ചേസർ വാൻഡ്", "category": "പൂച്ചകൾക്ക്", "description": "ചെറിയ ചിറകടിയും കളിയായ ചാട്ടവും ഒരുപാട് സന്തോഷകരമായ ഓട്ടവും. ഒരുമിച്ച് കളിക്കാൻ തയ്യാറാക്കിയത്."}
+      "ml": {"title": "തൂവൽ ചേസർ വാൻഡ്", "category": "പൂച്ചകൾ", "description": "ചെറിയ ചിറകടിയും കളിയായ ചാട്ടവും ഒരുപാട് സന്തോഷകരമായ ഓട്ടവും. ഒരുമിച്ച് കളിക്കാൻ തയ്യാറാക്കിയത്."}
+    },
+    {
+      "id": "dog-puppy-food",
+      "title": "Dog & Puppy Dry Food",
+      "category": "Pet Food",
+      "keywords": "pet food dog food puppy kibble nutrition bowl",
+      "description": "Balanced, crunchy kibble packed with protein, vitamins, and omega support for playful puppies and active adult dogs.",
+      "sectionId": "dog-puppy-food",
+      "googleSearchUrl": "https://www.google.com/search?q=Nutritious+dog+and+puppy+dry+food",
+      "images": [
+        {"name":"Dog Kibble Bowl", "link":"assets/pet-dog-food.jpg"}
+      ],
+      "ml": {"title": "നായ്ക്കൾക്കും കുഞ്ഞുങ്ങൾക്കുമുള്ള ഭക്ഷണം", "category": "പെറ്റ് ഫുഡ്", "description": "നായ്ക്കൾക്കും നായ്ക്കുട്ടികൾക്കും ആരോഗ്യവും ഊർജ്ജവും നൽകുന്ന പോഷകസമൃദ്ധമായ ഡ്രൈ ഫുഡ്."}
+    },
+    {
+      "id": "wholesome-cat-food",
+      "title": "Wholesome Cat Food",
+      "category": "Pet Food",
+      "keywords": "pet food cat food kitten dry food nutrition",
+      "description": "A tasty, nourishing bowl for curious cats and kittens, whether they rule the sofa or patrol the windowsill.",
+      "sectionId": "wholesome-cat-food",
+      "googleSearchUrl": "https://www.google.com/search?q=Wholesome+cat+food",
+      "images": [
+        {"name":"Wholesome Cat Food", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/960px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg"}
+      ],
+      "ml": {"title": "പോഷകസമൃദ്ധമായ പൂച്ചഭക്ഷണം", "category": "പെറ്റ് ഫുഡ്", "description": "പൂച്ചകൾക്കും പൂച്ചക്കുട്ടികൾക്കുമായി രുചികരവും പോഷകപ്രദവുമായ ഭക്ഷണം."}
+    },
+    {
+      "id": "aquarium-fish-food",
+      "title": "Tropical Fish Flakes & Pellets",
+      "category": "Pet Food",
+      "keywords": "pet food fish food flakes pellets cichlid goldfish betta feed",
+      "description": "Color-enhancing everyday flakes and floating pellets for tropical fish, goldfish, Oscars, Bettas, and Flowerhorns.",
+      "sectionId": "aquarium-fish-food",
+      "googleSearchUrl": "https://www.google.com/search?q=Tropical+fish+flakes+and+pellets",
+      "images": [
+        {"name":"Tropical Fish Flakes", "link":"assets/prod-fish-flakes.jpg"}
+      ],
+      "ml": {"title": "മത്സ്യങ്ങൾക്കുള്ള ഫ്ലേക്സും പെല്ലറ്റുകളും", "category": "പെറ്റ് ഫുഡ്", "description": "ട്രോപ്പിക്കൽ മത്സ്യങ്ങൾ, ഗോൾഡ് ഫിഷ്, ഓസ്കാർ, ബെറ്റ എന്നിവയ്ക്കുള്ള പോഷകസമ്പുഷ്ടമായ ദൈനംദിന ഭക്ഷണം."}
     },
     {
       "id": "bird-seed-mix",
-      "title": "Cheery Bird Seed Mix",
-      "category": "birds",
-      "description": "A thoughtfully chosen seed mix for everyday feeding. Match food to your bird's species and dietary needs.",
+      "title": "Bird, Parrot & Finch Seed Mix",
+      "category": "Pet Food",
+      "keywords": "pet food bird seed parrot mix cockatiel conure finch pigeon grain",
+      "description": "Clean, mineral-rich seed and grain blends tailored for parrots, cockatiels, conures, budgies, finches, and pigeons.",
       "sectionId": "bird-seed-mix",
-      "googleSearchUrl": "https://www.google.com/search?q=Bird+seed+mix",
+      "googleSearchUrl": "https://www.google.com/search?q=Bird+seed+mix+parrots+finches",
       "images": [
-        {"name":"Aviary Seed Bowl", "link":"assets/zone-birds.jpg"},
-        {"name":"Feeder Visit", "link":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Blue_jay_%28Cyanocitta_cristata%29_on_bird_feeder.jpg/960px-Blue_jay_%28Cyanocitta_cristata%29_on_bird_feeder.jpg"}
+        {"name":"Aviary Seed Bowl", "link":"assets/zone-birds.jpg"}
       ],
-      "ml": {"title": "സന്തോഷമുള്ള പക്ഷിവിത്ത് മിശ്രിതം", "category": "പക്ഷികൾക്ക്", "description": "ദൈനംദിന തീറ്റയ്ക്കായി ശ്രദ്ധാപൂർവം തിരഞ്ഞെടുത്ത വിത്ത് മിശ്രിതം. നിങ്ങളുടെ പക്ഷിയുടെ ഇനത്തിനും ഭക്ഷണാവശ്യങ്ങൾക്കും യോജിച്ച ഭക്ഷണം തിരഞ്ഞെടുക്കുക."}
-    },
-    {
-      "id": "bird-perch",
-      "title": "Natural Bird Perch",
-      "category": "birds",
-      "description": "A comfortable place to perch, rest and keep an eye on everything. Choose a size suited to your bird.",
-      "sectionId": "bird-perch",
-      "googleSearchUrl": "https://www.google.com/search?q=Natural+bird+perch",
-      "images": [
-        {"name":"Natural Driftwood Perch", "link":"assets/zone-birds.jpg"}
-      ],
-      "ml": {"title": "പ്രകൃതിദത്ത പക്ഷി ഇരിപ്പിടം", "category": "പക്ഷികൾക്ക്", "description": "വിശ്രമിക്കാനും ഇരിക്കാനും ചുറ്റുപാടുകൾ കാണാനും സുഖകരമായ ഇടം. നിങ്ങളുടെ പക്ഷിക്ക് യോജിച്ച വലുപ്പം തിരഞ്ഞെടുക്കുക."}
+      "ml": {"title": "പക്ഷികൾക്കുള്ള വിത്ത് മിശ്രിതം", "category": "പെറ്റ് ഫുഡ്", "description": "തത്ത, കോക്കറ്റെയിൽ, കോണൂർ, ഫിഞ്ചസ്, പ്രാവ് എന്നിവയ്ക്കായി ശ്രദ്ധാപൂർവം തിരഞ്ഞെടുത്ത വിത്ത് മിശ്രിതം."}
     },
     {
       "id": "small-pet-hay",
-      "title": "Meadow Fresh Hay",
-      "category": "small pets",
-      "description": "A fresh, fibrous staple for rabbits and many small herbivores. Check your pet's specific dietary needs.",
+      "title": "Meadow Hay, Rabbit & Mice Pellets",
+      "category": "Pet Food",
+      "keywords": "pet food hay rabbit pellets guinea pig food mice feed",
+      "description": "Fresh, fibrous meadow hay alongside balanced pellets for rabbits, guinea pigs, and fancy mice.",
       "sectionId": "small-pet-hay",
-      "googleSearchUrl": "https://www.google.com/search?q=Meadow+fresh+hay+rabbit+guinea+pig",
+      "googleSearchUrl": "https://www.google.com/search?q=Meadow+hay+and+rabbit+food+pellets",
       "images": [
         {"name":"Meadow Fresh Hay", "link":"assets/zone-small-pets.jpg"}
       ],
-      "ml": {"title": "പുൽമേടിലെ പുതിയ വൈക്കോൽ", "category": "ചെറിയ വളർത്തുമൃഗങ്ങൾക്ക്", "description": "മുയലുകൾക്കും മറ്റ് ചെറിയ സസ്യഭുക്കുകൾക്കും പുതിയ നാരുകളുള്ള പ്രധാന ഭക്ഷണം. നിങ്ങളുടെ വളർത്തുമൃഗത്തിന്റെ പ്രത്യേക ഭക്ഷണാവശ്യങ്ങൾ പരിശോധിക്കുക."}
+      "ml": {"title": "വൈക്കോലും മുയൽ ഭക്ഷണവും", "category": "പെറ്റ് ഫുഡ്", "description": "മുയലുകൾ, ഗിനിപ്പന്നികൾ, എലികൾ എന്നിവയ്ക്കുള്ള നാരുകൾ നിറഞ്ഞ പുതിയ വൈക്കോലും പെല്ലറ്റ് ഭക്ഷണവും."}
+    },
+    {
+      "id": "poultry-emu-feed",
+      "title": "Chicken, Gini & Emu Feed",
+      "category": "Pet Food",
+      "keywords": "pet food chicken feed poultry starter layer gini emu feed",
+      "description": "Wholesome starter crumbles, grower grains, and mineral-fortified poultry rations for chickens, guinea fowl, and emus.",
+      "sectionId": "poultry-emu-feed",
+      "googleSearchUrl": "https://www.google.com/search?q=Chicken+and+poultry+feed+grains",
+      "images": [
+        {"name":"Chicken Grain Feed", "link":"assets/pet-chicken.jpg"},
+        {"name":"Guinea Fowl Ration", "link":"assets/pet-gini-fowl.jpg"}
+      ],
+      "ml": {"title": "കോഴി, ഗിനി, എമു തീറ്റ", "category": "പെറ്റ് ഫുഡ്", "description": "കോഴികൾക്കും ഗിനിക്കോഴികൾക്കും എമുവിനും ആരോഗ്യകരമായ വളർച്ച നൽകുന്ന സമീകൃത തീറ്റ."}
     }
   ]
 }
