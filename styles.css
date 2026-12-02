@@ -23,10 +23,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -1338,7 +1341,7 @@ input:focus-visible {
   }
 
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     padding-bottom: 24px;
   }
@@ -1354,7 +1357,7 @@ input:focus-visible {
   }
 
   .shop-note {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }
 
@@ -1368,7 +1371,7 @@ input:focus-visible {
   }
 
   .modal-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .modal-media {
@@ -1386,27 +1389,69 @@ input:focus-visible {
   }
 
   .site-header {
-    height: 72px;
-    padding: 0 5%;
+    height: 68px;
+    padding: 0 4%;
+    gap: 8px;
   }
 
   .main-nav {
     display: none;
   }
 
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
   .brand-logo {
     width: 38px;
     height: 38px;
+    padding: 4px;
+  }
+
+  .brand strong {
+    font-size: 15px;
+  }
+
+  .brand small {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .header-call,
   .header-cta {
-    padding: 8px 12px;
-    font-size: 11.5px;
+    padding: 7px 11px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .cta-extra {
+    display: none;
   }
 
   .hero {
-    padding: 34px 5% 22px;
+    padding: 30px 4.5% 22px;
+  }
+
+  .hero-crest-bar {
+    gap: 12px;
+  }
+
+  .hero-crest-btn {
+    width: 64px;
+    height: 76px;
+    padding: 7px;
+    border-radius: 18px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(32px, 9.2vw, 46px);
+    letter-spacing: -1px;
   }
 
   .hero-intro {
@@ -1418,12 +1463,21 @@ input:focus-visible {
   }
 
   .showcase-badge {
-    padding: 8px 11px;
+    max-width: calc(100% - 20px);
+    padding: 7px 10px;
+    gap: 8px;
+  }
+
+  .showcase-badge strong {
+    font-size: 11.5px;
+  }
+
+  .showcase-badge small {
+    font-size: 10px;
   }
 
   .badge-top {
-    top: 10px;
-    left: 10px;
+    display: none;
   }
 
   .badge-bottom {
@@ -1432,12 +1486,12 @@ input:focus-visible {
   }
 
   .showroom-zones {
-    padding: 46px 5% 36px;
+    padding: 46px 4.5% 36px;
   }
 
   .zones-grid,
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .zone-card {
@@ -1445,7 +1499,7 @@ input:focus-visible {
   }
 
   .section-pad {
-    padding: 48px 5% 64px;
+    padding: 48px 4.5% 64px;
   }
 
   .catalog-tools {
@@ -1463,12 +1517,18 @@ input:focus-visible {
 
   .site-footer {
     display: block;
-    padding: 42px 5% 22px;
+    padding: 42px 4.5% 22px;
   }
 
   .footer-links {
+    flex-wrap: wrap;
     justify-content: flex-start;
+    gap: 16px 24px;
     margin-top: 24px;
+  }
+
+  .footer-contact {
+    min-width: 0;
   }
 
   .footer-bottom {
@@ -1477,6 +1537,18 @@ input:focus-visible {
 
   .modal-body {
     padding: 22px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .call-extra {
+    display: none;
+  }
+
+  .header-call,
+  .header-cta {
+    padding: 7px 9px;
+    font-size: 10.5px;
   }
 }
 
