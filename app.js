@@ -655,11 +655,49 @@ function initEmblems() {
   });
 }
 
+function initInstallApp() {
+  const installBtn = document.getElementById('install-app-btn');
+  const installTip = document.getElementById('install-app-tip');
+  if (!installBtn) return;
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    installBtn.hidden = true;
+    return;
+  }
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    installBtn.hidden = true;
+    if (installTip) installTip.hidden = true;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch {}
+      deferredPrompt = null;
+      return;
+    }
+    if (installTip) {
+      installTip.textContent = 'To install Pearl Pets App: open your browser menu (⋮ or Share) and tap "Add to Home screen" or "Install app".';
+      installTip.hidden = false;
+    }
+  });
+}
+
 initEmblems();
+initInstallApp();
 initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
 
-fetch('products.json?v=19')
+fetch('products.json?v=20')
   .then(response => {
     if (!response.ok) throw new Error('Could not load product list');
     return response.json();
@@ -679,15 +717,15 @@ fetch('products.json?v=19')
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     const hadController = Boolean(navigator.serviceWorker.controller);
-    navigator.serviceWorker.register('service-worker.js?v=35', { updateViaCache: 'none' })
+    navigator.serviceWorker.register('service-worker.js?v=36', { updateViaCache: 'none' })
       .then(registration => registration.update().catch(() => {}))
       .catch(() => {});
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!hadController) return;
       try {
-        if (sessionStorage.getItem('pearl-sw-reloaded') === '35') return;
-        sessionStorage.setItem('pearl-sw-reloaded', '35');
+        if (sessionStorage.getItem('pearl-sw-reloaded') === '36') return;
+        sessionStorage.setItem('pearl-sw-reloaded', '36');
       } catch {}
       location.reload();
     });
