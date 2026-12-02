@@ -1,10 +1,10 @@
-const CACHE_NAME = 'pearl-pets-v29';
+const CACHE_NAME = 'pearl-pets-v31';
 const APP_FILES = [
   './',
   './index.html',
-  './styles.css?v=13',
-  './ocean-theme.css?v=12',
-  './app.js?v=12',
+  './styles.css?v=15',
+  './ocean-theme.css?v=15',
+  './app.js?v=14',
   './products.json?v=12',
   './manifest.webmanifest',
   './assets/pearl-logo.png',

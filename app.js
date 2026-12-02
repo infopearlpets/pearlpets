@@ -628,6 +628,24 @@ function initAquariumCanvas() {
   });
 }
 
+function initEmblems() {
+  const template = document.getElementById('pearl-emblem-template');
+  if (!template) return;
+  document.querySelectorAll('.brand-emblem-host').forEach(host => {
+    const svg = template.content.firstElementChild?.cloneNode(true);
+    if (!svg) return;
+    host.replaceChildren(svg);
+    if (host.matches('button')) {
+      host.addEventListener('click', () => {
+        host.classList.remove('is-flourishing');
+        void host.offsetWidth;
+        host.classList.add('is-flourishing');
+      });
+    }
+  });
+}
+
+initEmblems();
 initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
 

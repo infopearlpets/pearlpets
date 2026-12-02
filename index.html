@@ -7,16 +7,99 @@
   <meta name="description" content="Step inside Pearl Pets & Aquarium in Karuvanchal, Balapuram — an exciting showroom for ornamental fish, aquascapes, cats, birds, small pets and friendly care.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/pearl-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css?v=13">
-  <link rel="stylesheet" href="ocean-theme.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="ocean-theme.css?v=15">
   <title>Pearl Pets &amp; Aquarium — Showroom &amp; Pet Essentials</title>
 </head>
 <body>
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="emblem-gold" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#fff08a"/>
+        <stop offset="45%" stop-color="#ffd217"/>
+        <stop offset="100%" stop-color="#e8a900"/>
+      </linearGradient>
+      <radialGradient id="emblem-pearl" cx="34%" cy="30%" r="68%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="28%" stop-color="#fdf1f8"/>
+        <stop offset="58%" stop-color="#dff2ff"/>
+        <stop offset="84%" stop-color="#d4c5de"/>
+        <stop offset="100%" stop-color="#b7d2d4"/>
+      </radialGradient>
+      <radialGradient id="emblem-aura" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="rgba(255, 255, 255, 0.65)"/>
+        <stop offset="55%" stop-color="rgba(255, 224, 106, 0.25)"/>
+        <stop offset="100%" stop-color="rgba(255, 224, 106, 0)"/>
+      </radialGradient>
+      <linearGradient id="emblem-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+        <stop offset="48%" stop-color="rgba(255,255,255,0.75)"/>
+        <stop offset="56%" stop-color="rgba(255,244,210,0.45)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+      <clipPath id="emblem-pearl-clip">
+        <circle cx="239" cy="313" r="63"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <template id="pearl-emblem-template">
+    <svg class="pearl-emblem" viewBox="60 36 330 486" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pearl Pets &amp; Aquarium logo: bird and fish curving around one pearl">
+      <circle class="emblem-aura" cx="239" cy="313" r="102" fill="url(#emblem-aura)"/>
+      <circle class="emblem-ripple" cx="239" cy="313" r="66" fill="none" stroke="url(#emblem-gold)" stroke-width="5" opacity="0"/>
+
+      <g class="emblem-pearl">
+        <circle cx="239" cy="313" r="63" fill="url(#emblem-pearl)"/>
+        <g clip-path="url(#emblem-pearl-clip)">
+          <rect class="emblem-pearl-shine" x="140" y="230" width="76" height="170" transform="rotate(-28 239 313)" fill="url(#emblem-sheen)"/>
+        </g>
+        <ellipse cx="218" cy="288" rx="18" ry="11" transform="rotate(-30 218 288)" fill="rgba(255,255,255,0.85)"/>
+      </g>
+
+      <path class="emblem-ring" fill="url(#emblem-gold)" d="M248 214 C316 228 360 286 363 352 L343 352 C340 296 302 246 240 233 Z"/>
+
+      <g class="emblem-bird" fill="none" stroke="url(#emblem-gold)" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M225 106 C235 66 268 54 294 64 C308 70 315 80 316 88"/>
+        <path d="M294 102 C282 138 264 176 232 204 C172 246 108 262 94 344 C86 394 102 444 114 504"/>
+        <path d="M204 126 C225 144 232 172 210 194 C180 220 132 232 104 292"/>
+        <g class="emblem-wing">
+          <path d="M88 60 C96 106 138 122 204 126"/>
+          <path d="M88 60 C84 108 118 138 176 144"/>
+          <path d="M104 148 C126 164 150 168 174 166"/>
+          <path d="M104 148 C122 174 146 184 168 190 C172 206 154 222 130 242"/>
+        </g>
+        <polygon points="308,76 340,89 306,99" fill="url(#emblem-gold)" stroke="none"/>
+        <circle cx="282" cy="82" r="7.5" fill="url(#emblem-gold)" stroke="none"/>
+      </g>
+
+      <g class="emblem-fish" fill="none" stroke="url(#emblem-gold)" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M362 372 C300 370 250 388 212 414 C186 432 152 464 118 502"/>
+        <path d="M362 372 C350 438 300 482 236 482 C194 482 162 458 134 416"/>
+        <g class="emblem-fish-tail">
+          <path d="M134 416 C125 398 123 380 126 364 C135 396 149 422 168 444"/>
+          <path d="M118 502 C126 474 136 452 156 436"/>
+        </g>
+        <path d="M226 404 L196 398 L212 416"/>
+        <path d="M266 479 L250 508 L286 478"/>
+        <path d="M298 380 C282 414 286 448 312 468"/>
+        <circle cx="326" cy="404" r="6.5" fill="url(#emblem-gold)" stroke="none"/>
+      </g>
+
+      <g class="emblem-sparkles" fill="#fff3b0">
+        <path class="emblem-sparkle s1" d="M188 242 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+        <path class="emblem-sparkle s2" d="M302 252 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
+        <path class="emblem-sparkle s3" d="M268 370 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z"/>
+      </g>
+    </svg>
+  </template>
+
   <a class="skip-link" href="#products">Skip to showroom catalog</a>
 
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Pearl Pets & Aquarium home">
-      <img class="brand-logo" src="assets/pearl-logo.png" alt="Pearl Pets & Aquarium logo">
+      <span class="brand-logo brand-emblem-host" data-emblem="header">
+        <img src="assets/pearl-logo.png" alt="Pearl Pets &amp; Aquarium logo">
+      </span>
       <span><strong>Pearl</strong><small>pets &amp; aquarium</small></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
@@ -38,7 +121,15 @@
 
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> PEARL PETS &amp; AQUARIUM · KARUVANCHAL, BALAPURAM</p>
+          <div class="hero-crest-bar">
+            <button type="button" class="hero-crest-btn brand-emblem-host" data-emblem="hero" aria-label="Animate Pearl Pets Bird, Fish and Pearl emblem">
+              <img src="assets/pearl-logo.png" alt="Pearl Pets &amp; Aquarium bird, fish and pearl emblem">
+            </button>
+            <div class="hero-crest-meta">
+              <p class="eyebrow"><span class="eyebrow-dot"></span> PEARL PETS &amp; AQUARIUM · BALAPURAM</p>
+              <span class="crest-tagline">One Bird · One Fish · One Pearl</span>
+            </div>
+          </div>
           <h1 id="hero-title">A vibrant showroom<br>for <em>every</em> kind of pet.</h1>
           <p class="hero-intro">Step into our world of glowing planted aquariums, playful companions, colorful birds, and thoughtful daily care — curated with warmth and expert local advice.</p>
 
@@ -194,7 +285,9 @@
   <footer class="site-footer">
     <div class="footer-main">
       <a class="brand footer-brand" href="#home">
-        <img class="brand-logo" src="assets/pearl-logo.png" alt="Pearl Pets & Aquarium logo">
+        <span class="brand-logo brand-emblem-host" data-emblem="footer">
+          <img src="assets/pearl-logo.png" alt="Pearl Pets &amp; Aquarium logo">
+        </span>
         <span><strong>Pearl</strong><small>pets &amp; aquarium</small></span>
       </a>
       <p>Vibrant aquascapes, joyful companions, and small-shop care for every paw, fin &amp; feather in Karuvanchal, Balapuram.</p>
@@ -235,6 +328,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=12" defer></script>
+  <script src="app.js?v=14" defer></script>
 </body>
 </html>

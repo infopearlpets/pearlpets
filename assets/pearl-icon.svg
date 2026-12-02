@@ -1,18 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 36 330 486" role="img" aria-label="Pearl Pets and Aquarium logo: a golden bird and fish curving around an iridescent pearl">
   <defs>
-    <radialGradient id="ocean" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#0a5b74"/>
-      <stop offset="100%" stop-color="#05131c"/>
-    </radialGradient>
-    <radialGradient id="pearl" cx="38%" cy="35%" r="65%">
+    <linearGradient id="icon-gold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffe766"/>
+      <stop offset="50%" stop-color="#ffd217"/>
+      <stop offset="100%" stop-color="#f0b200"/>
+    </linearGradient>
+    <radialGradient id="icon-pearl" cx="34%" cy="30%" r="68%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#e5f4ff"/>
-      <stop offset="100%" stop-color="#c9b4d8"/>
+      <stop offset="30%" stop-color="#fdf1f8"/>
+      <stop offset="60%" stop-color="#dff2ff"/>
+      <stop offset="85%" stop-color="#d4c5de"/>
+      <stop offset="100%" stop-color="#b7d2d4"/>
     </radialGradient>
   </defs>
-  <rect width="128" height="128" rx="28" fill="url(#ocean)"/>
-  <circle cx="64" cy="66" r="42" fill="none" stroke="#f6cb24" stroke-width="5"/>
-  <circle cx="64" cy="64" r="18" fill="url(#pearl)"/>
-  <path d="M52 34c8-10 22-12 31-4-4 7-11 11-19 11-5 0-9-3-12-7z" fill="#f6cb24"/>
-  <path d="M36 90c12 9 33 10 47-1l8 6-3-12 7-7-11-1c-10 12-30 16-48 15z" fill="#f6cb24"/>
+  <rect x="60" y="36" width="330" height="486" rx="78" fill="#050b0f"/>
+  <circle cx="239" cy="313" r="63" fill="url(#icon-pearl)"/>
+  <ellipse cx="218" cy="289" rx="18" ry="11" transform="rotate(-30 218 289)" fill="rgba(255,255,255,0.85)"/>
+  <path fill="url(#icon-gold)" d="M248 214 C316 228 360 286 363 352 L343 352 C340 296 302 246 240 233 Z"/>
+  <g fill="none" stroke="url(#icon-gold)" stroke-width="14.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M225 106 C235 66 268 54 294 64 C308 70 315 80 316 88"/>
+    <path d="M294 102 C282 138 264 176 232 204 C172 246 108 262 94 344 C86 394 102 444 114 504"/>
+    <path d="M204 126 C225 144 232 172 210 194 C180 220 132 232 104 292"/>
+    <path d="M88 60 C96 106 138 122 204 126"/>
+    <path d="M88 60 C84 108 118 138 176 144"/>
+    <path d="M104 148 C126 164 150 168 174 166"/>
+    <path d="M104 148 C122 174 146 184 168 190 C172 206 154 222 130 242"/>
+    <path d="M362 372 C300 370 250 388 212 414 C186 432 152 464 118 502"/>
+    <path d="M362 372 C350 438 300 482 236 482 C194 482 162 458 134 416"/>
+    <path d="M134 416 C125 398 123 380 126 364 C135 396 149 422 168 444"/>
+    <path d="M118 502 C126 474 136 452 156 436"/>
+    <path d="M226 404 L196 398 L212 416"/>
+    <path d="M266 479 L250 508 L286 478"/>
+    <path d="M298 380 C282 414 286 448 312 468"/>
+  </g>
+  <polygon points="308,76 340,89 306,99" fill="url(#icon-gold)"/>
+  <circle cx="282" cy="82" r="7.5" fill="url(#icon-gold)"/>
+  <circle cx="326" cy="404" r="6.5" fill="url(#icon-gold)"/>
 </svg>
