@@ -1,5 +1,23 @@
-const CACHE_NAME = 'pearl-pets-v27';
-const APP_FILES = ['./', './index.html', './styles.css', './ocean-theme.css?v=11', './app.js?v=4', './products.json?v=6', './manifest.webmanifest', './assets/pearl-logo.png', './assets/pearl-logo.png'];
+const CACHE_NAME = 'pearl-pets-v29';
+const APP_FILES = [
+  './',
+  './index.html',
+  './styles.css?v=13',
+  './ocean-theme.css?v=12',
+  './app.js?v=12',
+  './products.json?v=12',
+  './manifest.webmanifest',
+  './assets/pearl-logo.png',
+  './assets/pearl-icon.svg',
+  './assets/hero-showroom.jpg',
+  './assets/zone-aquarium.jpg',
+  './assets/zone-cats.jpg',
+  './assets/zone-birds.jpg',
+  './assets/zone-small-pets.jpg',
+  './assets/prod-feather-wand.jpg',
+  './assets/prod-fish-flakes.jpg',
+  './assets/prod-water-care.jpg'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));
@@ -13,7 +31,10 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
-    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
+    if (response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+    }
     return response;
   }).catch(() => request.mode === 'navigate' ? caches.match('./index.html') : Response.error())));
 });

@@ -3,69 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#effaff">
-  <meta name="description" content="Explore pet supplies, aquarium essentials and friendly advice at Pearl Pets & Aquarium in Karuvanchal, Balapuram.">
+  <meta name="theme-color" content="#073446">
+  <meta name="description" content="Step inside Pearl Pets & Aquarium in Karuvanchal, Balapuram — an exciting showroom for ornamental fish, aquascapes, cats, birds, small pets and friendly care.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/pearl-logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="ocean-theme.css?v=11">
-  <title>Pearl Pets & Aquarium</title>
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="ocean-theme.css?v=12">
+  <title>Pearl Pets &amp; Aquarium — Showroom &amp; Pet Essentials</title>
 </head>
 <body>
-  <a class="skip-link" href="#products">Skip to products</a>
+  <a class="skip-link" href="#products">Skip to showroom catalog</a>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Pearl Pets & Aquarium home">
       <img class="brand-logo" src="assets/pearl-logo.png" alt="Pearl Pets & Aquarium logo">
-      <span><strong>Pearl</strong><small>pets & aquarium</small></span>
+      <span><strong>Pearl</strong><small>pets &amp; aquarium</small></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#products">Our products</a>
-      <a href="#about">Our little shop</a>
+      <a href="#zones">Showroom Worlds</a>
+      <a href="#products">Collection</a>
+      <a href="#about">Visit Us</a>
     </nav>
     <div class="header-actions">
-      <span class="header-status"><i aria-hidden="true"></i> Balapuram,Karuvanchal</span>
-      <a class="header-cta" href="#products">Explore the collection <span aria-hidden="true">↗</span></a>
+      <span class="header-status"><i aria-hidden="true"></i> Balapuram, Karuvanchal</span>
+      <a class="header-cta" href="#products">Explore Showroom <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> PEARL PETS & AQUARIUM · BALAPURAM</p>
-        <h1 id="hero-title">A little more joy<br>for <em>every</em> kind of pet.</h1>
-        <p class="hero-intro">Thoughtful essentials for the pets who make a house feel like home. Find a new favorite, or learn a little more about the one you already love.</p>
-        <a class="button button-dark" href="#products">Find your pet’s essentials <span aria-hidden="true">↓</span></a>
-        <div class="hero-note"><span class="note-icon" aria-hidden="true">♡</span> Small shop warmth. Big pet-love energy.</div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of a happy dog, cat and aquarium fish" role="img">
-        <div class="sun-disc"></div><span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span>
-        <div class="art-caption"><span>HAPPY PETS, HAPPY HOMES</span><span>Est. with love&nbsp; ♥</span></div>
-        <div class="pet-illustration" aria-hidden="true">
-          <div class="cat"><div class="cat-ear left"></div><div class="cat-ear right"></div><div class="cat-head"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="nose"></i><i class="whisker w-left"></i><i class="whisker w-right"></i></div><div class="cat-body"></div><div class="cat-tail"></div></div>
-          <div class="dog"><div class="dog-ear"></div><div class="dog-head"><i class="dog-eye"></i><i class="dog-muzzle"></i><i class="dog-nose"></i></div><div class="dog-body"></div><div class="dog-leg leg-a"></div><div class="dog-leg leg-b"></div><div class="dog-tail"></div></div>
-          <div class="fishbowl"><div class="waterline"></div><span class="fish">◀</span><span class="bubble bubble-a"></span><span class="bubble bubble-b"></span><div class="bowl-plant"></div></div>
-          <span class="ground ground-a"></span><span class="ground ground-b"></span>
+      <canvas id="aquarium-canvas" class="aquarium-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> PEARL PETS &amp; AQUARIUM · KARUVANCHAL, BALAPURAM</p>
+          <h1 id="hero-title">A vibrant showroom<br>for <em>every</em> kind of pet.</h1>
+          <p class="hero-intro">Step into our world of glowing planted aquariums, playful companions, colorful birds, and thoughtful daily care — curated with warmth and expert local advice.</p>
+
+          <div class="hero-cta-row">
+            <a class="button button-gold" href="#products">Explore the Collection <span aria-hidden="true">↓</span></a>
+            <a class="button button-glass" href="https://wa.me/916238032750?text=Hello%20Pearl%20Pets%20%26%20Aquarium!%20I%27d%20love%20to%20know%20more%20about%20what%27s%20in%20the%20showroom." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="hero-highlights" aria-label="Showroom specialties">
+            <span class="hero-pill">🐠 Ornamental Fish</span>
+            <span class="hero-pill">🌿 Live Aquascapes</span>
+            <span class="hero-pill">🐱 Cat &amp; Pet Care</span>
+            <span class="hero-pill">🦜 Exotic Birds</span>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-frame">
+            <img class="showcase-img" src="assets/hero-showroom.jpg" alt="Pearl Pets & Aquarium showroom featuring a glowing planted aquascape with Tiger Oscar and Goldfish beside a playful puppy, curious cat, and colorful lovebird" width="1280" height="720" fetchpriority="high">
+            <div class="showcase-shine" aria-hidden="true"></div>
+            <div class="showcase-bubbles" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="showcase-badge badge-top">
+              <span class="badge-dot"></span>
+              <div>
+                <strong>Glowing Aquascapes</strong>
+                <small>Freshwater fish, plants &amp; water care</small>
+              </div>
+            </div>
+            <div class="showcase-badge badge-bottom">
+              <span class="badge-pearl" aria-hidden="true">✦</span>
+              <div>
+                <strong>Showroom Experience</strong>
+                <small>Karuvanchal · Open with friendly care</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-bottom"><span>MADE FOR THE PAWS, FINS & FEATHERS WE LOVE</span><span class="hero-arrow" aria-hidden="true">↓</span><span>SCROLL TO EXPLORE</span></div>
+
+      <div class="hero-bottom">
+        <span>MADE FOR THE PAWS, FINS &amp; FEATHERS WE LOVE</span>
+        <a class="hero-scroll-link" href="#zones"><span>STEP INSIDE OUR WORLDS</span><span class="hero-arrow" aria-hidden="true">↓</span></a>
+        <span>KARUVANCHAL · BALAPURAM</span>
+      </div>
+    </section>
+
+    <section class="showroom-zones" id="zones" aria-labelledby="zones-title">
+      <div class="zones-header">
+        <div>
+          <p class="eyebrow">FOUR SHOWROOM WORLDS</p>
+          <h2 id="zones-title">Pick a corner to <em>explore.</em></h2>
+        </div>
+        <p class="zones-sub">Tap any showroom zone to jump straight into its curated companions, tanks, feeds, and care essentials.</p>
+      </div>
+
+      <div class="zones-grid">
+        <button type="button" class="zone-card" data-zone-category="Fish">
+          <img src="assets/zone-aquarium.jpg" alt="Planted freshwater aquascape with Tiger Oscar, Goldfish, Angelfish, and neon tetras" loading="lazy">
+          <div class="zone-overlay">
+            <span class="zone-badge" data-zone-count="Fish">Aquatic World</span>
+            <h3>Aquarium &amp; Fish</h3>
+            <p>Oscars, fancy goldfish, tropical nutrition, water care &amp; lush aquascapes.</p>
+            <span class="zone-cta">Enter aquatic zone <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="zone-card" data-zone-category="cats">
+          <img src="assets/zone-cats.jpg" alt="Playful tabby and Siamese cats enjoying a feather wand toy and natural wood scratching post" loading="lazy">
+          <div class="zone-overlay">
+            <span class="zone-badge" data-zone-count="cats">Cat Lounge</span>
+            <h3>Cats &amp; Play</h3>
+            <p>Nourishing meals, sturdy scratchers &amp; interactive feather wands for zoomies.</p>
+            <span class="zone-cta">Browse cat favorites <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="zone-card" data-zone-category="birds">
+          <img src="assets/zone-birds.jpg" alt="Colorful lovebirds and budgerigars perched on sculpted natural driftwood beside seed mix" loading="lazy">
+          <div class="zone-overlay">
+            <span class="zone-badge" data-zone-count="birds">Tropical Aviary</span>
+            <h3>Feathered Friends</h3>
+            <p>Wholesome daily seed blends and comfortable natural wood perches.</p>
+            <span class="zone-cta">Visit bird corner <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+
+        <button type="button" class="zone-card" data-zone-category="small pets">
+          <img src="assets/zone-small-pets.jpg" alt="Fluffy lop-eared rabbit and guinea pig nestled in meadow-fresh green hay" loading="lazy">
+          <div class="zone-overlay">
+            <span class="zone-badge" data-zone-count="small pets">Meadow Corner</span>
+            <h3>Small Pets</h3>
+            <p>Fresh fragrant meadow hay and cozy essentials for rabbits &amp; guinea pigs.</p>
+            <span class="zone-cta">Explore small pets <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+      </div>
     </section>
 
     <section class="catalog section-pad" id="products" aria-labelledby="catalog-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE PEARL PETS EDIT</p><h2 id="catalog-title">A good day starts <em>here.</em></h2><p class="section-intro">Useful, lovely little things for the pets who make life better.</p></div>
-        <label class="search-box"><span class="sr-only">Search products</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find something lovely…" autocomplete="off"></label>
+      <div class="focus-back-bar" id="focus-back-bar" hidden>
+        <a class="focus-back-link" href="#products" id="focus-back-link">← Browse full Pearl Pets Showroom</a>
       </div>
-      <div class="catalog-tools"><div class="category-list" id="categories" aria-label="Filter products by category"></div><span class="item-count" id="item-count" aria-live="polite"></span></div>
-      <div id="product-groups" class="product-groups" aria-live="polite"><p class="loading">Gathering the good stuff…</p></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE PEARL SHOWROOM EDIT</p>
+          <h2 id="catalog-title">Bring home a little <em>wonder.</em></h2>
+          <p class="section-intro">Inspect photos up close, switch descriptions between English and Malayalam, or ask our shop directly on WhatsApp.</p>
+        </div>
+        <label class="search-box">
+          <span class="sr-only">Search products</span>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Search fish, cats, birds, hay…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="catalog-tools">
+        <div class="category-list" id="categories" aria-label="Filter products by category"></div>
+        <span class="item-count" id="item-count" aria-live="polite"></span>
+      </div>
+
+      <div id="product-groups" class="product-groups" aria-live="polite">
+        <p class="loading">Opening the showroom doors…</p>
+      </div>
     </section>
 
-    <section class="shop-note" id="about"><div class="note-doodle" aria-hidden="true">✳</div><div><p class="eyebrow">A LITTLE SHOP WITH A LOT OF HEART</p><h2>Made for the ones<br>who make us <em>smile.</em></h2></div><div class="shop-note-copy"><p>At Pearl Pets & Aquarium, we believe the best days have a wagging tail, a happy purr, or a little splash. Visit us in Karuvanchal, Balapuram for the things that keep them happy and thriving.</p><a href="#products">Come have a look <span aria-hidden="true">↗</span></a></div></section>
+    <section class="shop-note" id="about" aria-labelledby="about-title">
+      <div class="shop-note-media">
+        <img src="assets/zone-aquarium.jpg" alt="Crystal clear Pearl Pets & Aquarium display tank illuminated with golden light" loading="lazy">
+        <div class="shop-note-float">
+          <span class="note-doodle" aria-hidden="true">✦</span>
+          <div>
+            <strong>Karuvanchal, Balapuram</strong>
+            <small>Warm neighborhood advice &amp; healthy pets</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-note-content">
+        <p class="eyebrow">A SHOWROOM WITH HEART</p>
+        <h2 id="about-title">Made for the ones<br>who make us <em>smile.</em></h2>
+        <p class="shop-note-text">At Pearl Pets &amp; Aquarium, we believe the best days have a curious splash, a happy purr, or a cheerful chirp. Visit us in Karuvanchal, Balapuram to see our live tanks in person and pick out everything that keeps your pets thriving.</p>
+        <div class="shop-note-actions">
+          <a class="button button-gold" href="tel:+916238032750">Call 62380 32750</a>
+          <a class="button button-outline-dark" href="#products">Browse Showroom <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-main">
-      <a class="brand footer-brand" href="#home"><img class="brand-logo" src="assets/pearl-logo.png" alt="Pearl Pets & Aquarium logo"><span><strong>Pearl</strong><small>pets & aquarium</small></span></a>
-      <p>Small-shop care and joyful essentials for every paw, fin & feather in Karuvanchal, Balapuram.</p>
+      <a class="brand footer-brand" href="#home">
+        <img class="brand-logo" src="assets/pearl-logo.png" alt="Pearl Pets & Aquarium logo">
+        <span><strong>Pearl</strong><small>pets &amp; aquarium</small></span>
+      </a>
+      <p>Vibrant aquascapes, joyful companions, and small-shop care for every paw, fin &amp; feather in Karuvanchal, Balapuram.</p>
     </div>
     <div class="footer-links" aria-label="Shop contact and navigation">
       <a class="footer-contact" href="tel:+916238032750"><small>Call or WhatsApp</small>62380 32750</a>
@@ -76,6 +208,33 @@
       <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  <script src="app.js?v=4" defer></script>
+
+  <dialog id="product-modal" class="product-modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close showroom preview">✕</button>
+      <div class="modal-media">
+        <img id="modal-image" src="" alt="">
+        <button type="button" class="modal-nav modal-prev" id="modal-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="modal-nav modal-next" id="modal-next" aria-label="Next photo">›</button>
+        <span class="modal-tag" id="modal-tag"></span>
+        <div class="modal-thumbs" id="modal-thumbs"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="modal-category" id="modal-category"></span>
+          <button type="button" class="product-language-toggle" id="modal-lang-toggle" aria-pressed="false">EN</button>
+        </div>
+        <h3 id="modal-title"></h3>
+        <p class="modal-description" id="modal-description"></p>
+        <div class="modal-actions">
+          <a class="button button-gold" id="modal-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Ask on WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline-light" id="modal-google" href="#" target="_blank" rel="noopener noreferrer">Search on Google <span aria-hidden="true">↗</span></a>
+          <button type="button" class="button button-subtle" id="modal-copy-link">Copy QR Link</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=12" defer></script>
 </body>
 </html>

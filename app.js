@@ -2,13 +2,43 @@ const groupsRoot = document.querySelector('#product-groups');
 const categoriesRoot = document.querySelector('#categories');
 const searchInput = document.querySelector('#search');
 const count = document.querySelector('#item-count');
+const focusBackBar = document.querySelector('#focus-back-bar');
+const focusBackLink = document.querySelector('#focus-back-link');
+const zoneCards = [...document.querySelectorAll('[data-zone-category]')];
+
+const modal = document.querySelector('#product-modal');
+const modalClose = document.querySelector('#modal-close');
+const modalImage = document.querySelector('#modal-image');
+const modalPrev = document.querySelector('#modal-prev');
+const modalNext = document.querySelector('#modal-next');
+const modalTag = document.querySelector('#modal-tag');
+const modalThumbs = document.querySelector('#modal-thumbs');
+const modalCategory = document.querySelector('#modal-category');
+const modalTitle = document.querySelector('#modal-title');
+const modalDescription = document.querySelector('#modal-description');
+const modalLangToggle = document.querySelector('#modal-lang-toggle');
+const modalWhatsapp = document.querySelector('#modal-whatsapp');
+const modalGoogle = document.querySelector('#modal-google');
+const modalCopyLink = document.querySelector('#modal-copy-link');
+
+const WHATSAPP_NUMBER = '916238032750';
 let products = [];
 let activeCategory = 'All the good stuff';
+let modalState = null;
+
 const productLanguages = new Map();
 try {
   const savedLanguages = JSON.parse(localStorage.getItem('pearl-product-search-languages') || '{}');
-  Object.entries(savedLanguages).forEach(([id, language]) => { if (language === 'ml') productLanguages.set(id, 'ml'); });
+  Object.entries(savedLanguages).forEach(([id, language]) => {
+    if (language === 'ml') productLanguages.set(id, 'ml');
+  });
 } catch {}
+
+function saveLanguages() {
+  try {
+    localStorage.setItem('pearl-product-search-languages', JSON.stringify(Object.fromEntries(productLanguages)));
+  } catch {}
+}
 
 function localizedGoogleHref(sourceUrl, product, language = 'en') {
   const petType = (product.category || '').replace(/^For\s+/i, '');
@@ -21,8 +51,9 @@ function localizedGoogleHref(sourceUrl, product, language = 'en') {
   return url.href;
 }
 
-function googleSearchHref(product, language = 'en') {
-  return localizedGoogleHref(product.googleSearchUrl, product, language);
+function whatsappHref(productTitle) {
+  const text = `Hello Pearl Pets & Aquarium! I saw "${productTitle}" on your showroom website and would love to know more.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
 function displayProduct(product, language) {
@@ -36,27 +67,177 @@ function productImages(product) {
   ];
   const seenUrls = new Set();
   return entries.reduce((images, entry, index) => {
-    const url = typeof entry === 'string' ? entry.trim() : typeof entry?.link === 'string' ? entry.link.trim() : typeof entry?.url === 'string' ? entry.url.trim() : '';
+    const url = typeof entry === 'string'
+      ? entry.trim()
+      : typeof entry?.link === 'string'
+        ? entry.link.trim()
+        : typeof entry?.url === 'string'
+          ? entry.url.trim()
+          : '';
     if (!url || seenUrls.has(url)) return images;
     seenUrls.add(url);
     const hasName = typeof entry === 'object' && typeof entry.name === 'string' && entry.name.trim();
-    images.push({ name: hasName || `Image ${index + 1}`, hasName: Boolean(hasName), url });
+    images.push({ name: hasName || `Photo ${index + 1}`, hasName: Boolean(hasName), url });
     return images;
   }, []);
+}
+
+async function copyDirectLink(sectionId, button, labelText) {
+  const directUrl = new URL(location.href);
+  directUrl.hash = sectionId;
+  try {
+    await navigator.clipboard.writeText(directUrl.href);
+  } catch {
+    const fallback = document.createElement('textarea');
+    fallback.value = directUrl.href;
+    fallback.setAttribute('readonly', '');
+    fallback.style.position = 'fixed';
+    fallback.style.opacity = '0';
+    document.body.append(fallback);
+    fallback.select();
+    try { document.execCommand('copy'); } catch {}
+    fallback.remove();
+  }
+  const previousText = button.textContent;
+  button.classList.add('is-copied');
+  if (labelText) button.textContent = 'Copied!';
+  window.setTimeout(() => {
+    button.classList.remove('is-copied');
+    if (labelText) button.textContent = previousText;
+  }, 1800);
+}
+
+function renderModal() {
+  if (!modalState) return;
+  const { product, images, activeIndex } = modalState;
+  const language = productLanguages.get(product.id) || 'en';
+  const localized = displayProduct(product, language);
+  const current = images[activeIndex] || { name: localized.title, url: 'assets/hero-showroom.jpg' };
+
+  modalImage.src = current.url;
+  modalImage.alt = `${localized.title} — ${current.name}`;
+  modalTag.textContent = current.hasName ? current.name : (localized.tag || localized.category);
+  modalCategory.textContent = localized.category;
+  modalTitle.textContent = localized.title;
+  modalDescription.textContent = localized.description;
+  modalLangToggle.textContent = language === 'ml' ? 'മല' : 'EN';
+  modalLangToggle.setAttribute('aria-pressed', String(language === 'ml'));
+  modalGoogle.href = localizedGoogleHref(product.googleSearchUrl, product, language);
+  modalGoogle.textContent = language === 'ml' ? 'Google-ൽ തിരയുക ↗' : 'Search on Google ↗';
+  modalWhatsapp.href = whatsappHref(product.title);
+
+  const hasMultiple = images.length > 1;
+  modalPrev.hidden = !hasMultiple;
+  modalNext.hidden = !hasMultiple;
+  modalThumbs.replaceChildren(...(hasMultiple ? images.map((img, index) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'modal-thumb-btn';
+    btn.setAttribute('aria-label', `View ${img.name}`);
+    btn.setAttribute('aria-current', String(index === activeIndex));
+    const thumbImg = document.createElement('img');
+    thumbImg.src = img.url;
+    thumbImg.alt = img.name;
+    btn.append(thumbImg);
+    btn.addEventListener('click', () => {
+      modalState.activeIndex = index;
+      renderModal();
+    });
+    return btn;
+  }) : []));
+}
+
+function openProductModal(product, startIndex = 0) {
+  const images = productImages(product);
+  modalState = {
+    product,
+    images: images.length ? images : [{ name: product.title, hasName: false, url: 'assets/hero-showroom.jpg' }],
+    activeIndex: startIndex
+  };
+  renderModal();
+  if (typeof modal.showModal === 'function' && !modal.open) modal.showModal();
+}
+
+function closeProductModal() {
+  if (modal.open) modal.close();
+  modalState = null;
+}
+
+if (modal) {
+  modalClose?.addEventListener('click', closeProductModal);
+  modal.addEventListener('click', event => {
+    if (event.target === modal) closeProductModal();
+  });
+  modalPrev?.addEventListener('click', () => {
+    if (!modalState || modalState.images.length < 2) return;
+    modalState.activeIndex = (modalState.activeIndex - 1 + modalState.images.length) % modalState.images.length;
+    renderModal();
+  });
+  modalNext?.addEventListener('click', () => {
+    if (!modalState || modalState.images.length < 2) return;
+    modalState.activeIndex = (modalState.activeIndex + 1) % modalState.images.length;
+    renderModal();
+  });
+  modalLangToggle?.addEventListener('click', () => {
+    if (!modalState) return;
+    const id = modalState.product.id;
+    const nextLanguage = (productLanguages.get(id) || 'en') === 'en' ? 'ml' : 'en';
+    productLanguages.set(id, nextLanguage);
+    saveLanguages();
+    renderModal();
+    renderProducts();
+  });
+  modalCopyLink?.addEventListener('click', () => {
+    if (!modalState) return;
+    copyDirectLink(modalState.product.sectionId, modalCopyLink, true);
+  });
+}
+
+function updateZoneCounts() {
+  document.querySelectorAll('[data-zone-count]').forEach(badge => {
+    const targetCategory = badge.dataset.zoneCount;
+    const total = products.filter(item => item.category.toLowerCase() === targetCategory.toLowerCase()).length;
+    if (total > 0) badge.textContent = `${total} ${total === 1 ? 'highlight' : 'highlights'}`;
+  });
 }
 
 function showProductFromHash() {
   const sectionId = decodeURIComponent(location.hash.slice(1));
   if (!sectionId || !products.some(product => product.sectionId === sectionId)) {
     document.body.classList.remove('product-focus');
+    if (focusBackBar) focusBackBar.hidden = true;
     return;
   }
   activeCategory = 'All the good stuff';
   document.body.classList.add('product-focus');
+  if (focusBackBar) focusBackBar.hidden = false;
   renderCategories();
   renderProducts();
   requestAnimationFrame(() => document.getElementById(sectionId)?.scrollIntoView({ block: 'start' }));
 }
+
+focusBackLink?.addEventListener('click', event => {
+  event.preventDefault();
+  history.pushState(null, '', '#products');
+  document.body.classList.remove('product-focus');
+  if (focusBackBar) focusBackBar.hidden = true;
+  renderCategories();
+  renderProducts();
+  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+});
+
+zoneCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const chosen = card.dataset.zoneCategory;
+    const matched = products.find(p => p.category.toLowerCase() === chosen.toLowerCase())?.category || chosen;
+    activeCategory = matched;
+    document.body.classList.remove('product-focus');
+    if (focusBackBar) focusBackBar.hidden = true;
+    renderCategories();
+    renderProducts();
+    document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
 
 function renderCategories() {
   const categories = ['All the good stuff', ...new Set(products.map(item => item.category))];
@@ -66,7 +247,11 @@ function renderCategories() {
     button.className = `category-chip${category === activeCategory ? ' is-active' : ''}`;
     button.textContent = category;
     button.setAttribute('aria-pressed', String(category === activeCategory));
-    button.addEventListener('click', () => { activeCategory = category; renderCategories(); renderProducts(); });
+    button.addEventListener('click', () => {
+      activeCategory = category;
+      renderCategories();
+      renderProducts();
+    });
     return button;
   }));
 }
@@ -78,53 +263,73 @@ function makeProductCard(product) {
   article.className = 'product-card';
   article.id = product.sectionId;
   article.dataset.category = product.category;
+
   const visual = document.createElement('div');
   visual.className = `product-visual ${product.color || 'mint'}`;
-  const tag = document.createElement('span'); tag.className = 'product-tag'; tag.textContent = localizedProduct.tag || localizedProduct.category;
+
+  const tag = document.createElement('span');
+  tag.className = 'product-tag';
+  tag.textContent = localizedProduct.tag || localizedProduct.category;
+
+  const topActions = document.createElement('div');
+  topActions.className = 'visual-top-actions';
+
+  const inspectBtn = document.createElement('button');
+  inspectBtn.type = 'button';
+  inspectBtn.className = 'inspect-product-btn';
+  inspectBtn.setAttribute('aria-label', `Inspect ${product.title} up close`);
+  inspectBtn.title = 'Inspect larger view';
+  inspectBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+
   const copyLink = document.createElement('button');
   copyLink.type = 'button';
   copyLink.className = 'copy-product-link';
   copyLink.setAttribute('aria-label', `Copy direct link to ${product.title}`);
-  copyLink.title = 'Copy product link';
+  copyLink.title = 'Copy direct QR link';
   copyLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>';
-  copyLink.addEventListener('click', async () => {
-    const directUrl = new URL(location.href);
-    directUrl.hash = product.sectionId;
-    try {
-      await navigator.clipboard.writeText(directUrl.href);
-    } catch {
-      const fallback = document.createElement('textarea');
-      fallback.value = directUrl.href;
-      fallback.setAttribute('readonly', '');
-      fallback.style.position = 'fixed';
-      fallback.style.opacity = '0';
-      document.body.append(fallback);
-      fallback.select();
-      try { document.execCommand('copy'); } catch {}
-      fallback.remove();
-    }
-    copyLink.classList.add('is-copied');
+  copyLink.addEventListener('click', event => {
+    event.stopPropagation();
+    copyDirectLink(product.sectionId, copyLink, false);
     copyLink.setAttribute('aria-label', `Product link copied for ${product.title}`);
-    window.setTimeout(() => {
-      copyLink.classList.remove('is-copied');
-      copyLink.setAttribute('aria-label', `Copy direct link to ${product.title}`);
-    }, 1800);
+    window.setTimeout(() => copyLink.setAttribute('aria-label', `Copy direct link to ${product.title}`), 1800);
   });
-  const emoji = document.createElement('span'); emoji.className = 'product-emoji'; emoji.setAttribute('aria-hidden', 'true'); emoji.textContent = product.emoji || '♡';
+
+  topActions.append(inspectBtn, copyLink);
+
+  const emoji = document.createElement('span');
+  emoji.className = 'product-emoji';
+  emoji.setAttribute('aria-hidden', 'true');
+  emoji.textContent = product.emoji || '♡';
+
   const images = productImages(product);
+  let activeImage = 0;
+
+  inspectBtn.addEventListener('click', event => {
+    event.stopPropagation();
+    openProductModal(product, activeImage);
+  });
+
+  visual.addEventListener('click', event => {
+    if (event.target.closest('button')) return;
+    openProductModal(product, activeImage);
+  });
+
   if (images.length) {
     const gallery = document.createElement('div');
     gallery.className = 'product-image-gallery';
-    let activeImage = 0;
     const imageElements = [];
     let controls;
+
     const setActiveImage = index => {
       if (!imageElements[index]?.isConnected) return;
       activeImage = index;
       imageElements.forEach((image, imageIndex) => { image.hidden = imageIndex !== activeImage; });
-      if (controls) [...controls.children].forEach((button, buttonIndex) => button.setAttribute('aria-current', String(buttonIndex === activeImage)));
+      if (controls) {
+        [...controls.children].forEach((button, buttonIndex) => button.setAttribute('aria-current', String(buttonIndex === activeImage)));
+      }
       if (images[activeImage].hasName) tag.textContent = images[activeImage].name;
     };
+
     images.forEach(({ name, url }, index) => {
       const image = document.createElement('img');
       image.className = 'product-image';
@@ -142,9 +347,31 @@ function makeProductCard(product) {
       gallery.append(image);
       imageElements.push(image);
     });
+
     if (images[0].hasName) tag.textContent = images[0].name;
-    visual.append(tag, copyLink, gallery);
+    visual.append(tag, topActions, gallery);
+
     if (images.length > 1) {
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'gallery-arrow prev';
+      prevBtn.setAttribute('aria-label', `Previous photo for ${localizedProduct.title}`);
+      prevBtn.textContent = '‹';
+      prevBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setActiveImage((activeImage - 1 + images.length) % images.length);
+      });
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'gallery-arrow next';
+      nextBtn.setAttribute('aria-label', `Next photo for ${localizedProduct.title}`);
+      nextBtn.textContent = '›';
+      nextBtn.addEventListener('click', event => {
+        event.stopPropagation();
+        setActiveImage((activeImage + 1) % images.length);
+      });
+
       controls = document.createElement('div');
       controls.className = 'product-image-controls';
       controls.setAttribute('aria-label', `Images for ${localizedProduct.title}`);
@@ -155,10 +382,14 @@ function makeProductCard(product) {
         button.setAttribute('aria-label', `Show ${name}, image ${index + 1} of ${images.length}`);
         button.title = name;
         button.setAttribute('aria-current', String(index === 0));
-        button.addEventListener('click', () => setActiveImage(index));
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          setActiveImage(index);
+        });
         controls.append(button);
       });
-      visual.append(controls);
+
+      visual.append(prevBtn, nextBtn, controls);
 
       let swipeStart;
       gallery.addEventListener('pointerdown', event => {
@@ -177,13 +408,39 @@ function makeProductCard(product) {
       gallery.addEventListener('pointercancel', () => { swipeStart = undefined; });
     }
   } else {
-    visual.append(tag, copyLink, emoji);
+    visual.append(tag, topActions, emoji);
   }
-  const details = document.createElement('div'); details.className = 'product-details';
-  const category = document.createElement('p'); category.className = 'product-category'; category.textContent = localizedProduct.category;
-  const title = document.createElement('h3'); title.textContent = localizedProduct.title;
-  const titleRow = document.createElement('div'); titleRow.className = 'product-title-row';
-  const description = document.createElement('p'); description.className = 'product-description'; description.textContent = localizedProduct.description;
+
+  const details = document.createElement('div');
+  details.className = 'product-details';
+
+  const category = document.createElement('p');
+  category.className = 'product-category';
+  category.textContent = localizedProduct.category;
+
+  const titleRow = document.createElement('div');
+  titleRow.className = 'product-title-row';
+  const title = document.createElement('h3');
+  title.textContent = localizedProduct.title;
+
+  const languageToggle = document.createElement('button');
+  languageToggle.className = 'product-language-toggle';
+  languageToggle.type = 'button';
+  languageToggle.setAttribute('aria-pressed', String(selectedLanguage === 'ml'));
+  languageToggle.textContent = selectedLanguage === 'ml' ? 'മല' : 'EN';
+  languageToggle.setAttribute('aria-label', `Language for ${product.title}: ${selectedLanguage === 'ml' ? 'Malayalam' : 'English'}. Activate to switch`);
+  languageToggle.addEventListener('click', () => {
+    const nextLanguage = (productLanguages.get(product.id) || 'en') === 'en' ? 'ml' : 'en';
+    productLanguages.set(product.id, nextLanguage);
+    saveLanguages();
+    renderProducts();
+  });
+  titleRow.append(title, languageToggle);
+
+  const description = document.createElement('p');
+  description.className = 'product-description';
+  description.textContent = localizedProduct.description;
+
   const descriptionToggle = document.createElement('button');
   descriptionToggle.type = 'button';
   descriptionToggle.className = 'product-description-toggle';
@@ -198,59 +455,201 @@ function makeProductCard(product) {
   requestAnimationFrame(() => {
     descriptionToggle.hidden = description.scrollHeight <= description.clientHeight + 1;
   });
-  const link = document.createElement('a'); link.className = 'product-link'; link.href = googleSearchHref(product, selectedLanguage); link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = selectedLanguage === 'ml' ? 'Google-ൽ തിരയുക' : 'Search on Google'; link.setAttribute('aria-label', `Search Google for ${localizedProduct.title} in ${selectedLanguage === 'ml' ? 'Malayalam' : 'English'} (opens in a new tab)`);
-  const arrow = document.createElement('span'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '↗'; link.append(arrow);
-  const actions = document.createElement('div'); actions.className = 'product-actions';
-  const languageToggle = document.createElement('button'); languageToggle.className = 'product-language-toggle'; languageToggle.type = 'button'; languageToggle.setAttribute('aria-pressed', String(selectedLanguage === 'ml'));
-  languageToggle.textContent = selectedLanguage === 'ml' ? 'മല' : 'EN';
-  languageToggle.setAttribute('aria-label', `Google search language for ${product.title}: ${selectedLanguage === 'ml' ? 'Malayalam' : 'English'}. Activate to switch languages`);
-  languageToggle.addEventListener('click', () => {
-    const nextLanguage = (productLanguages.get(product.id) || 'en') === 'en' ? 'ml' : 'en';
-    productLanguages.set(product.id, nextLanguage);
-    try { localStorage.setItem('pearl-product-search-languages', JSON.stringify(Object.fromEntries(productLanguages))); } catch {}
-    renderProducts();
-  });
-  titleRow.append(title, languageToggle);
-  actions.append(link);
-  details.append(category, titleRow, description, descriptionToggle, actions); article.append(visual, details);
+
+  const actions = document.createElement('div');
+  actions.className = 'product-actions';
+
+  const link = document.createElement('a');
+  link.className = 'product-link';
+  link.href = localizedGoogleHref(product.googleSearchUrl, product, selectedLanguage);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = selectedLanguage === 'ml' ? 'Google-ൽ തിരയുക' : 'Search on Google';
+  link.setAttribute('aria-label', `Search Google for ${localizedProduct.title} in ${selectedLanguage === 'ml' ? 'Malayalam' : 'English'} (opens in a new tab)`);
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '↗';
+  link.append(arrow);
+
+  const askBtn = document.createElement('a');
+  askBtn.className = 'product-whatsapp-link';
+  askBtn.href = whatsappHref(product.title);
+  askBtn.target = '_blank';
+  askBtn.rel = 'noopener noreferrer';
+  askBtn.textContent = 'Ask Shop ↗';
+
+  actions.append(link, askBtn);
+  details.append(category, titleRow, description, descriptionToggle, actions);
+  article.append(visual, details);
   return article;
 }
 
 function renderProducts() {
   const query = searchInput.value.trim().toLocaleLowerCase();
   const focusedSectionId = document.body.classList.contains('product-focus') ? decodeURIComponent(location.hash.slice(1)) : '';
-  const filtered = products.filter(item => (!focusedSectionId || item.sectionId === focusedSectionId) && (activeCategory === 'All the good stuff' || item.category === activeCategory) && `${item.title} ${item.description} ${item.category}`.toLocaleLowerCase().includes(query));
-  count.textContent = `${filtered.length} ${filtered.length === 1 ? 'lovely find' : 'lovely finds'}`;
+  const filtered = products.filter(item =>
+    (!focusedSectionId || item.sectionId === focusedSectionId) &&
+    (activeCategory === 'All the good stuff' || item.category === activeCategory) &&
+    `${item.title} ${item.description} ${item.category}`.toLocaleLowerCase().includes(query)
+  );
+  count.textContent = `${filtered.length} ${filtered.length === 1 ? 'showroom find' : 'showroom finds'}`;
   if (!filtered.length) {
-    const empty = document.createElement('p'); empty.className = 'empty-state'; empty.textContent = 'No matches just yet. Try another search or category.'; groupsRoot.replaceChildren(empty); return;
+    const empty = document.createElement('p');
+    empty.className = 'empty-state';
+    empty.textContent = 'No matches just yet. Try another search or showroom zone.';
+    groupsRoot.replaceChildren(empty);
+    return;
   }
+
   const categoryOrder = [...new Set(filtered.map(item => item.category))];
   const groups = categoryOrder.map((category, index) => {
-    const section = document.createElement('section'); section.className = 'product-group';
-    const heading = document.createElement('div'); heading.className = 'group-heading';
-    const title = document.createElement('h3'); title.textContent = category;
-    const anchor = document.createElement('span'); anchor.className = 'group-index'; anchor.textContent = String(index + 1).padStart(2, '0');
+    const section = document.createElement('section');
+    section.className = 'product-group';
+    const heading = document.createElement('div');
+    heading.className = 'group-heading';
+    const title = document.createElement('h3');
+    title.textContent = category;
+    const anchor = document.createElement('span');
+    anchor.className = 'group-index';
+    anchor.textContent = String(index + 1).padStart(2, '0');
     heading.append(title, anchor);
-    const grid = document.createElement('div'); grid.className = 'product-grid';
+    const grid = document.createElement('div');
+    grid.className = 'product-grid';
     filtered.filter(item => item.category === category).forEach(item => grid.append(makeProductCard(item)));
-    section.append(heading, grid); return section;
+    section.append(heading, grid);
+    return section;
   });
   groupsRoot.replaceChildren(...groups);
 }
 
+/* Ambient interactive aquarium background particles */
+function initAquariumCanvas() {
+  const canvas = document.getElementById('aquarium-canvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
+
+  const bubbles = Array.from({ length: 28 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: 1.5 + Math.random() * 4,
+    speed: 0.00045 + Math.random() * 0.00075,
+    wobble: Math.random() * Math.PI * 2,
+    alpha: 0.16 + Math.random() * 0.35
+  }));
+
+  const fish = Array.from({ length: 5 }, (_, idx) => ({
+    x: Math.random(),
+    y: 0.18 + Math.random() * 0.65,
+    size: 11 + idx * 3,
+    dir: idx % 2 === 0 ? 1 : -1,
+    speed: (0.00028 + Math.random() * 0.00022) * (idx % 2 === 0 ? 1 : -1),
+    phase: Math.random() * Math.PI * 2,
+    tint: idx % 2 === 0 ? 'rgba(130, 232, 245, 0.16)' : 'rgba(255, 224, 106, 0.14)'
+  }));
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.floor(width * dpr));
+    canvas.height = Math.max(1, Math.floor(height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  canvas.parentElement?.addEventListener('pointermove', event => {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    pointerX = (event.clientX - rect.left) / rect.width;
+    pointerY = (event.clientY - rect.top) / rect.height;
+  });
+
+  function drawFish(item, t) {
+    const px = item.x * width + (pointerX - 0.5) * 18;
+    const py = item.y * height + Math.sin(t * 1.4 + item.phase) * 9 + (pointerY - 0.5) * 10;
+    const s = item.size;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.scale(item.dir, 1);
+    ctx.fillStyle = item.tint;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s, s * 0.45, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.85, 0);
+    ctx.lineTo(-s * 1.45, -s * 0.42);
+    ctx.lineTo(-s * 1.45, s * 0.42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let rafId = 0;
+  function frame(now) {
+    const t = now * 0.001;
+    ctx.clearRect(0, 0, width, height);
+
+    fish.forEach(item => {
+      item.x += item.speed;
+      if (item.x > 1.12) item.x = -0.12;
+      if (item.x < -0.12) item.x = 1.12;
+      drawFish(item, t);
+    });
+
+    bubbles.forEach(b => {
+      b.y -= b.speed;
+      if (b.y < -0.05) {
+        b.y = 1.05;
+        b.x = Math.random();
+      }
+      const bx = b.x * width + Math.sin(t * 1.6 + b.wobble) * 10;
+      const by = b.y * height;
+      ctx.strokeStyle = `rgba(195, 246, 255, ${b.alpha})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  rafId = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(rafId);
+    else rafId = requestAnimationFrame(frame);
+  });
+}
+
+initAquariumCanvas();
 searchInput.addEventListener('input', renderProducts);
-fetch('products.json?v=6').then(response => { if (!response.ok) throw new Error('Could not load product list'); return response.json(); })
+
+fetch('products.json?v=12')
+  .then(response => {
+    if (!response.ok) throw new Error('Could not load product list');
+    return response.json();
+  })
   .then(data => {
     products = (data.products || []).filter(item => item && item.title && item.description && item.category && item.sectionId);
-    renderCategories(); renderProducts();
+    updateZoneCounts();
+    renderCategories();
+    renderProducts();
     showProductFromHash();
   })
-  .catch(() => { groupsRoot.innerHTML = '<p class="empty-state">Our product list could not load. Please refresh the page in a moment.</p>'; count.textContent = ''; });
+  .catch(() => {
+    groupsRoot.innerHTML = '<p class="empty-state">Our showroom catalog could not load right now. Please refresh in a moment.</p>';
+    count.textContent = '';
+  });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
 }
 
-window.addEventListener('hashchange', () => {
-  showProductFromHash();
-});
+window.addEventListener('hashchange', showProductFromHash);

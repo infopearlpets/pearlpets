@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="ocean" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#0a5b74"/>
+      <stop offset="100%" stop-color="#05131c"/>
+    </radialGradient>
+    <radialGradient id="pearl" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#e5f4ff"/>
+      <stop offset="100%" stop-color="#c9b4d8"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#ocean)"/>
+  <circle cx="64" cy="66" r="42" fill="none" stroke="#f6cb24" stroke-width="5"/>
+  <circle cx="64" cy="64" r="18" fill="url(#pearl)"/>
+  <path d="M52 34c8-10 22-12 31-4-4 7-11 11-19 11-5 0-9-3-12-7z" fill="#f6cb24"/>
+  <path d="M36 90c12 9 33 10 47-1l8 6-3-12 7-7-11-1c-10 12-30 16-48 15z" fill="#f6cb24"/>
+</svg>

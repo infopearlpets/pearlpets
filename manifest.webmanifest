@@ -1,13 +1,14 @@
 {
   "name": "Pearl Pets & Aquarium",
   "short_name": "Pearl Pets",
-  "description": "Thoughtful essentials for pets who make a house feel like home.",
+  "description": "Explore aquarium fish, aquascaping, pet essentials and friendly care at Pearl Pets & Aquarium in Karuvanchal, Balapuram.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#effaff",
-  "theme_color": "#effaff",
+  "background_color": "#061b26",
+  "theme_color": "#073446",
   "icons": [
-    { "src": "assets/pearl-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "assets/pearl-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "assets/pearl-logo.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
